@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JANJUA CRYPTO SIGNAL PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#07111f;color:#fff;
+ font-family:Arial,sans-serif;padding:14px
+}
+header{
+ text-align:center;padding:20px 8px;
+ background:linear-gradient(120deg,#102b49,#153d37);
+ border:1px solid #31556a;border-radius:16px;
+ margin-bottom:15px
+}
+h1{font-size:23px;color:#39e6b0;margin:4px}
+.sub{color:#d4e6f3;font-size:13px}
+.admin{color:#ffd166;font-size:13px;margin-top:9px}
+h2{font-size:18px;margin:8px 0;color:#39e6b0}
+.card{
+ background:#101e30;border:1px solid #29445d;
+ border-radius:15px;padding:15px;margin:13px 0;
+ box-shadow:0 4px 15px #0005
+}
+.coinhead{
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #30445a;
+ padding-bottom:10px
+}
+.coin{font-size:22px;font-weight:bold;color:#fff}
+.price{font-size:18px;color:#ffd166;text-align:left}
+.small{font-size:12px;color:#a8bdcf}
+.pressure{
+ display:flex;justify-content:space-between;
+ margin:15px 0 8px;font-weight:bold
+}
+.buytext{color:#20e6a0}
+.selltext{color:#ff626e}
+.bar{
+ height:15px;background:#e64c5b;border-radius:20px;
+ overflow:hidden;display:flex
+}
+.buybar{height:100%;background:#13c995;width:50%}
+.stats{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:9px;margin-top:13px
+}
+.stat{
+ background:#172b40;padding:11px;
+ border-radius:10px;text-align:center
+}
+.stat small{display:block;color:#a8bdcf;margin-bottom:7px}
+.stat strong{font-size:15px}
+.entry{color:#48c8ff}
+.sl{color:#ff737b}
+.out{color:#31e6a2}
+.signal{
+ padding:12px;text-align:center;border-radius:10px;
+ font-size:16px;font-weight:bold;margin-top:13px
+}
+.buy{background:#063e31;color:#35f2b0}
+.sell{background:#4b1823;color:#ff8993}
+.wait{background:#423817;color:#ffe08b}
+.neutral{
+ background:#172b40;color:#dce8f5
+}
+button{
+ width:100%;padding:13px;background:#13c995;
+ color:#041b16;font-weight:bold;font-size:15px;
+ border:0;border-radius:10px;margin-top:12px
+}
+#status{text-align:center;color:#a8bdcf;font-size:12px;margin:12px}
+.footer{text-align:center;color:#8ca6ba;font-size:12px;padding:15px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>JANJUA CRYPTO SIGNAL PRO</h1>
+<div class="sub">BINANCE SPOT | LIVE FOOTPRINT</div>
+<div class="admin">Admin: Waqar Ali Janjua</div>
+<div class="admin">🇵🇰 MADE BY PAKISTAN 🇵🇰</div>
+</header>
+
+<div class="card">
+<h2>MARKET MONITOR</h2>
+<div class="small">خریدار اور فروخت کنندگان کا لائیو دباؤ</div>
+<div id="status">مارکیٹ ڈیٹا لوڈ ہو رہا ہے...</div>
+<button onclick="loadAll()">REFRESH MARKET</button>
+</div>
+
+<div id="coins"></div>
+
+<div class="footer">
+JANJUA CRYPTO SIGNAL PRO<br>
+Binance Public Spot Market Data<br>
+Auto Refresh: 60 Seconds
+</div>
+
+<script>
+const COINS = [
+ {symbol:"BTCUSDT",name:"BITCOIN",short:"BTC"},
+ {symbol:"ETHUSDT",name:"ETHEREUM",short:"ETH"},
+ {symbol:"SOLUSDT",name:"SOLANA",short:"SOL"},
+ {symbol:"BNBUSDT",name:"BINANCE COIN",short:"BNB"}
+];
+
+const PKR_RATE = 280;
+const FEE = 0.001;
+const REFRESH_TIME = 60000;
+let busy = false;
+
+const coinsBox = document.getElementById("coins");
+
+function money(n){
+ return Number(n).toLocaleString("en-US",{
+ maximumFractionDigits:4
+ });
+}
+
+function makeCard(c){
+ return `
+ <div class="card" id="card-${c.short}">
+  <div class="coinhead">
+   <div>
+    <div class="coin">${c.short}</div>
+    <div class="small">${c.name} / USDT</div>
+   </div>
+   <div class="price" id="price-${c.short}">Loading...</div>
+  </div>
+
+  <div class="pressure">
+   <span class="buytext">BUYERS <span id="buy-${c.short}">--</span>%</span>
+   <span class="selltext">SELLERS <span id="sell-${c.short}">--</span>%</span>
+  </div>
+
+  <div class="bar">
+   <div class="buybar" id="bar-${c.short}"></div>
+  </div>
+
+  <div class="small" style="margin-top:7px">
+   FOOTPRINT: BUY / SELL PRESSURE
+  </div>
+
+  <div class="stats">
+   <div class="stat">
+    <small>ENTRY POINT</small>
+    <strong class="entry" id="entry-${c.short}">--</strong>
+   </div>
+   <div class="stat">
+    <small>STOP LOSS</small>
+    <strong class="sl" id="sl-${c.short}">--</strong>
+   </div>
+   <div class="stat" style="grid-column:span 2">
+    <small>SELL OUT</small>
+    <strong class="out" id="out-${c.short}">--</strong>
+   </div>
+  </div>
+
+  <div class="signal wait" id="signal-${c.short}">
+   WAITING FOR DATA
+  </div>
+  <div class="small" style="text-align:center;margin-top:8px"
+   id="time-${c.short}">Updating...</div>
+ </div>`;
+}
+
+coinsBox.innerHTML =
+ COINS.map(c=>makeCard(c)).join("") +
+ `<div class="card" id="usdt-card">
+   <div class="coinhead">
+    <div>
+     <div class="coin">USDT</div>
+     <div class="small">TETHER / STABLECOIN</div>
+    </div>
+    <div class="price">$1.00</div>
+   </div>
+   <div class="signal neutral">
+    STABLECOIN REFERENCE
+   </div>
+   <div class="small" style="margin-top:10px;text-align:center">
+    USDT ٹریڈنگ سگنل نہیں، صرف قیمت اور مارکیٹ کا ریفرنس ہے۔
+   </div>
+  </div>`;
+
+async function api(path){
+ const hosts=[
+  "https://api.binance.com",
+  "https://api1.binance.com"
+ ];
+ for(const host of hosts){
+  try{
+   const r=await fetch(host+path);
+   if(!r.ok) throw new Error("API "+r.status);
+   return await r.json();
+  }catch(e){}
+ }
+ throw new Error("Binance API unavailable");
+}
+
+function ema(values,period){
+ const k=2/(period+1);
+ let result=values[0];
+ for(let i=1;i<values.length;i++){
+  result=values[i]*k+result*(1-k);
+ }
+ return result;
+}
+
+async function updateCoin(c){
+ const [ticker,trades,candles]=await Promise.all([
+  api("/api/v3/ticker/price?symbol="+c.symbol),
+  api("/api/v3/aggTrades?symbol="+c.symbol+"&limit=1000"),
+  api("/api/v3/klines?symbol="+c.symbol+"&interval=15m&limit=30")
+ ]);
+
+ const price=Number(ticker.price);
+
+ let buyVolume=0;
+ let sellVolume=0;
+
+ trades.forEach(t=>{
+  const volume=Number(t.p)*Number(t.q);
+  if(t.m===true){
+   sellVolume+=volume;
+  }else{
+   buyVolume+=volume;
+  }
+ });
+
+ const total=buyVolume+sellVolume;
+ const buyPct=total>0?buyVolume/total*100:50;
+ const sellPct=100-buyPct;
+
+ const closes=candles.map(k=>Number(k[4]));
+ const ema9=ema(closes.slice(-20),9);
+ const ema21=ema(closes,21);
+
+ const trendUp=ema9>ema21;
+ const trendDown=ema9<ema21;
+
+ let signal="WAIT";
+ let entry=price;
+ let stop=0;
+ let sellOut=0;
+ let signalClass="wait";
+
+ if(buyPct>=60 && trendUp){
+  signal="BUY SIGNAL";
+  signalClass="buy";
+  stop=price*0.99;
+  sellOut=price*1.015;
+ }
+ else if(sellPct>=60 && trendDown){
+  signal="SELL OUT / AVOID BUY";
+  signalClass="sell";
+  stop=0;
+  sellOut=price;
+ }
+ else{
+  signal="WAIT - NO TRADE";
+  signalClass="wait";
+ }
+
+ const id=c.short;
+
+ document.getElementById("price-"+id).innerHTML=
+  "$"+money(price)+"<br><span class='small'>Rs. "+
+  money(price*PKR_RATE)+"</span>";
+
+ document.getElementById("buy-"+id).textContent=
+  buyPct.toFixed(1);
+
+ document.getElementById("sell-"+id).textContent=
+  sellPct.toFixed(1);
+
+ document.getElementById("bar-"+id).style.width=
+  buyPct+"%";
+
+ document.getElementById("entry-"+id).textContent=
+  signalClass==="buy"?"$"+money(entry):"--";
+
+ document.getElementById("sl-"+id).textContent=
+  stop>0?"$"+money(stop):"--";
+
+ document.getElementById("out-"+id).textContent=
+  sellOut>0?"$"+money(sellOut):"--";
+
+ const signalBox=document.getElementById("signal-"+id);
+ signalBox.textContent=signal;
+ signalBox.className="signal "+signalClass;
+
+ document.getElementById("time-"+id).textContent=
+  "Footprint: "+trades.length+
+  " recent trades | EMA trend: "+
+  (trendUp?"UP":trendDown?"DOWN":"FLAT");
+}
+
+async function loadAll(){
+ if(busy)return;
+ busy=true;
+
+ document.getElementById("status").textContent=
+  "Updating Binance Spot Data...";
+
+ const results=await Promise.allSettled(
+  COINS.map(c=>updateCoin(c))
+ );
+
+ const success=results.filter(r=>
+  r.status==="fulfilled").length;
+
+ document.getElementById("status").textContent=
+  success+" / "+COINS.length+
+  " COINS UPDATED | "+new Date().toLocaleTimeString();
+
+ results.forEach((r,i)=>{
+  if(r.status==="rejected"){
+   document.getElementById("signal-"+COINS[i].short).textContent=
+    "DATA UNAVAILABLE - RETRYING";
+  }
+ });
+
+ busy=false;
+}
+
+loadAll();
+setInterval(loadAll,REFRESH_TIME);
+</script>
+</body>
+</html>
