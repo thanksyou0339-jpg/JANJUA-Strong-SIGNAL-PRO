@@ -3,105 +3,67 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JANJUA STRONG SIGNAL PRO</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#07111f;color:#fff;
- font-family:Arial,sans-serif;padding:14px
-}
-header{
- text-align:center;padding:20px 8px;
- background:linear-gradient(120deg,#102b49,#153d37);
- border:1px solid #31556a;border-radius:16px;
- margin-bottom:15px
-}
-h1{font-size:23px;color:#39e6b0;margin:4px}
-h2{font-size:18px;color:#39e6b0;margin:8px 0}
-.sub{color:#d4e6f3;font-size:13px}
-.admin{color:#ffd166;font-size:13px;margin-top:9px}
-.card{
- background:#101e30;border:1px solid #29445d;
- border-radius:15px;padding:15px;margin:13px 0;
- box-shadow:0 4px 15px #0005
-}
-.coinhead{
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #30445a;
- padding-bottom:10px;gap:8px
-}
-.coin{font-size:22px;font-weight:bold}
-.price{font-size:18px;color:#ffd166;text-align:left}
-.small{font-size:12px;color:#a8bdcf}
-select{
- display:block;background:#17324b;color:#39e6b0;
- border:1px solid #39e6b0;border-radius:8px;
- padding:9px;font-size:14px;margin-top:7px;
- max-width:190px;width:100%
-}
-.pressure{
- display:flex;justify-content:space-between;
- margin:15px 0 8px;font-weight:bold;gap:8px
-}
+body{margin:0;padding:13px;background:#07111f;color:white;font-family:Arial,sans-serif}
+header{padding:20px 8px;text-align:center;border-radius:16px;background:linear-gradient(120deg,#102b49,#153d37);border:1px solid #31556a;margin-bottom:15px}
+h1{font-size:22px;color:#39e6b0;margin:5px}
+h2{font-size:18px;color:#39e6b0}
+.sub,.small{color:#a8bdcf;font-size:12px}
+.admin{color:#ffd166;margin-top:8px;font-size:13px}
+.card{background:#101e30;border:1px solid #29445d;border-radius:15px;padding:15px;margin:13px 0}
+.coinhead{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #30445a;padding-bottom:12px}
+.coin{font-size:23px;font-weight:bold}
+.price{text-align:left;color:#ffd166;font-size:18px;overflow-wrap:anywhere}
+select{display:block;width:100%;max-width:190px;margin-top:9px;padding:10px;background:#17324b;color:#39e6b0;border:1px solid #39e6b0;border-radius:8px;font-size:14px}
+.pressure{display:flex;justify-content:space-between;gap:8px;margin:15px 0 9px;font-size:14px;font-weight:bold}
 .buytext{color:#20e6a0}
 .selltext{color:#ff626e}
-.bar{
- height:15px;background:#e64c5b;
- border-radius:20px;overflow:hidden
-}
+.bar{height:15px;border-radius:20px;background:#e64c5b;overflow:hidden}
 .buybar{height:100%;background:#13c995;width:50%}
-.stats{
- display:grid;grid-template-columns:1fr 1fr;
- gap:9px;margin-top:13px
-}
-.stat{
- background:#172b40;padding:13px 7px;
- border-radius:10px;text-align:center
-}
-.stat small{
- display:block;color:#a8bdcf;margin-bottom:8px
-}
-.stat strong{font-size:15px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.stat{background:#172b40;padding:13px 6px;border-radius:10px;text-align:center;min-width:0}
+.stat small{display:block;color:#a8bdcf;margin-bottom:8px;font-size:12px}
+.stat strong{font-size:14px;overflow-wrap:anywhere}
 .entry{color:#48c8ff}
 .sl{color:#ff737b}
 .out{color:#31e6a2}
-.signal{
- padding:13px;text-align:center;border-radius:10px;
- font-size:15px;font-weight:bold;margin-top:13px
-}
+.signal{padding:13px;text-align:center;border-radius:10px;font-size:15px;font-weight:bold;margin-top:13px}
 .buy{background:#063e31;color:#35f2b0}
 .sell{background:#4b1823;color:#ff8993}
 .wait{background:#423817;color:#ffe08b}
 .conflict{background:#34304b;color:#d8bdff}
 .neutral{background:#172b40;color:#dce8f5}
-button{
- width:100%;padding:13px;background:#13c995;
- color:#041b16;font-weight:bold;font-size:15px;
- border:0;border-radius:10px;margin-top:12px
-}
+.trend{padding:14px;margin-top:13px;background:#172b40;border-radius:11px;text-align:center}
+.trend-title{font-size:12px;color:#a8bdcf}
+.trend-result{font-size:19px;font-weight:bold;margin:9px 0}
+.up{color:#35e6a0}
+.down{color:#ff727d}
+.side{color:#ffe08b}
+.mixed{color:#d8bdff}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.metric{background:#101e30;padding:9px;border-radius:8px;font-size:12px;color:#b6c8d8}
+button{width:100%;padding:13px;background:#13c995;color:#041b16;font-weight:bold;font-size:15px;border:0;border-radius:10px;margin-top:12px}
 #status{text-align:center;color:#a8bdcf;font-size:12px;margin:12px}
-.note{
- font-size:11px;color:#9bb2c7;
- text-align:center;margin-top:9px;line-height:1.6
-}
-.footer{text-align:center;color:#8ca6ba;font-size:12px;padding:15px}
+.note{text-align:center;color:#8fa9bf;font-size:11px;line-height:1.6;margin-top:10px}
+.footer{text-align:center;color:#8ca6ba;font-size:12px;padding:18px}
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>JANJUA STRONG SIGNAL PRO</h1>
-<div class="sub">BINANCE SPOT | LIVE FOOTPRINT</div>
+<div class="sub">BINANCE SPOT | FOOTPRINT + TREND ANALYZER</div>
 <div class="admin">Admin: Waqar Ali Janjua</div>
 <div class="admin">MADE IN PAKISTAN</div>
 </header>
 
 <div class="card">
 <h2>MARKET MONITOR</h2>
-<div class="small">Live Buyers / Sellers Pressure</div>
-<div id="status">Binance Data Loading...</div>
+<div class="small">LIVE MARKET PRESSURE & DIRECTION</div>
+<div id="status">Loading Binance Market...</div>
 <button onclick="loadAll()">REFRESH MARKET</button>
 </div>
 
@@ -109,369 +71,408 @@ button{
 
 <div class="footer">
 JANJUA STRONG SIGNAL PRO<br>
-BINANCE SPOT MARKET DATA<br>
+BINANCE SPOT PUBLIC MARKET DATA<br>
 AUTO REFRESH: 60 SECONDS
 </div>
 
 <script>
-const COINS=[
- {symbol:"BTCUSDT",name:"BITCOIN",short:"BTC"},
- {symbol:"ETHUSDT",name:"ETHEREUM",short:"ETH"},
- {symbol:"SOLUSDT",name:"SOLANA",short:"SOL"},
- {symbol:"BNBUSDT",name:"BINANCE COIN",short:"BNB"}
+const ASSETS=[
+ {base:"BTC",name:"BITCOIN"},
+ {base:"ETH",name:"ETHEREUM"},
+ {base:"SOL",name:"SOLANA"},
+ {base:"BNB",name:"BINANCE COIN"}
 ];
 
-const PKR_RATE=280;
-const REFRESH_TIME=60000;
-
+const REFRESH=60000;
+const ATR_PERIOD=14;
+const cards={};
+let allSymbols=[];
 let busy=false;
-let btcPairsLoaded=false;
 
-const coinsBox=document.getElementById("coins");
+const root=document.getElementById("coins");
 
-function money(n){
- return Number(n).toLocaleString("en-US",{
-  maximumFractionDigits:8
- });
+function fmt(n){
+ if(!Number.isFinite(n))return "--";
+ return Number(n).toLocaleString("en-US",{maximumFractionDigits:8});
 }
 
-function makeCard(c){
+function cardHTML(a){
  return `
- <div class="card" id="card-${c.short}">
+ <div class="card" id="card-${a.base}">
   <div class="coinhead">
    <div>
-    <div class="coin">${c.short}</div>
-    <div class="small" id="pair-label-${c.short}">
-     ${c.name}
-    </div>
-    ${c.short==="BTC"?
-     `<select id="pair-BTC" onchange="loadAll()">
-       <option value="BTCUSDT">BTC / USDT</option>
-      </select>`:""}
+    <div class="coin">${a.base}</div>
+    <div class="small">${a.name}</div>
+    <select id="pair-${a.base}" onchange="loadAll()">
+     <option value="">Loading Pairs...</option>
+    </select>
    </div>
-   <div class="price" id="price-${c.short}">
-    Loading...
-   </div>
+   <div class="price" id="price-${a.base}">--</div>
   </div>
 
   <div class="pressure">
-   <span class="buytext">
-    BUYERS <span id="buy-${c.short}">--</span>%
-   </span>
-   <span class="selltext">
-    SELLERS <span id="sell-${c.short}">--</span>%
-   </span>
+   <span class="buytext">BUYERS <span id="buy-${a.base}">--</span>%</span>
+   <span class="selltext">SELLERS <span id="sell-${a.base}">--</span>%</span>
   </div>
 
   <div class="bar">
-   <div class="buybar" id="bar-${c.short}"></div>
+   <div class="buybar" id="bar-${a.base}"></div>
   </div>
-
   <div class="small" style="margin-top:7px">
    FOOTPRINT: BUY / SELL PRESSURE
+  </div>
+
+  <div class="trend">
+   <div class="trend-title">MARKET TREND ANALYZER</div>
+   <div class="trend-result side" id="trend-${a.base}">
+    ANALYZING...
+   </div>
+   <div class="small" id="trend-detail-${a.base}">
+    Waiting for market confirmation
+   </div>
+   <div class="metrics">
+    <div class="metric" id="ema-${a.base}">EMA: --</div>
+    <div class="metric" id="volume-${a.base}">VOLUME: --</div>
+   </div>
   </div>
 
   <div class="stats">
    <div class="stat">
     <small>ENTRY POINT</small>
-    <strong class="entry" id="entry-${c.short}">--</strong>
+    <strong class="entry" id="entry-${a.base}">--</strong>
    </div>
-
    <div class="stat">
     <small>STOP LOSS</small>
-    <strong class="sl" id="sl-${c.short}">--</strong>
+    <strong class="sl" id="sl-${a.base}">--</strong>
    </div>
-
    <div class="stat" style="grid-column:span 2">
     <small>SELL OUT</small>
-    <strong class="out" id="out-${c.short}">--</strong>
+    <strong class="out" id="out-${a.base}">--</strong>
    </div>
   </div>
 
-  <div class="signal wait" id="signal-${c.short}">
+  <div class="signal wait" id="signal-${a.base}">
    WAITING FOR DATA
   </div>
 
-  <div class="small" style="text-align:center;margin-top:9px"
-   id="time-${c.short}">
-   Updating...
+  <div class="note" id="info-${a.base}">
+   Market data loading...
   </div>
  </div>`;
 }
 
-coinsBox.innerHTML=
- COINS.map(c=>makeCard(c)).join("")+
- `
- <div class="card">
-  <div class="coinhead">
-   <div>
-    <div class="coin">USDT</div>
-    <div class="small">TETHER / STABLECOIN</div>
-   </div>
-   <div class="price">$1.00</div>
+root.innerHTML=ASSETS.map(cardHTML).join("")+
+`
+<div class="card">
+ <div class="coinhead">
+  <div>
+   <div class="coin">USDT</div>
+   <div class="small">TETHER / STABLECOIN</div>
   </div>
-  <div class="signal neutral">STABLECOIN REFERENCE</div>
-  <div class="note">
-   USDT مارکیٹ ریفرنس ہے، اس پر عام BUY/SELL سگنل لاگو نہیں ہوتا۔
-  </div>
+  <div class="price">STABLECOIN</div>
  </div>
- `;
+ <div class="signal neutral">MARKET REFERENCE</div>
+ <div class="note">USDT کو الگ Spot سگنل کی ضرورت نہیں۔ یہ دوسری کرنسیوں کے لیے Quote Asset ہے۔</div>
+</div>
+`;
+
+/* BINANCE PUBLIC API */
 
 async function api(path){
  const hosts=[
   "https://api.binance.com",
   "https://api1.binance.com",
-  "https://api2.binance.com"
+  "https://data-api.binance.vision"
  ];
 
  for(const host of hosts){
   try{
-   const response=await fetch(host+path);
-   if(!response.ok)throw new Error("API Error");
-   return await response.json();
+   const r=await fetch(host+path);
+   if(!r.ok)throw Error("HTTP "+r.status);
+   return await r.json();
   }catch(e){}
  }
-
- throw new Error("Binance API unavailable");
+ throw Error("Binance API unavailable");
 }
 
-/* LOAD ALL ACTIVE BTC SPOT PAIRS */
+/* LOAD FOUR DIFFERENT PAIR LISTS */
 
-async function loadBtcPairs(){
- try{
-  const data=await api("/api/v3/exchangeInfo");
+async function loadPairs(){
+ const data=await api("/api/v3/exchangeInfo");
+ allSymbols=data.symbols.filter(s=>
+  s.status==="TRADING" &&
+  s.isSpotTradingAllowed===true
+ );
 
-  const pairs=data.symbols.filter(s=>
-   s.baseAsset==="BTC" &&
-   s.status==="TRADING" &&
-   s.isSpotTradingAllowed===true
-  );
+ for(const a of ASSETS){
+  const select=document.getElementById("pair-"+a.base);
+  const old=select.value;
+
+  const pairs=allSymbols.filter(s=>s.baseAsset===a.base);
 
   const priority=["USDT","USDC","FDUSD","BNB","BTC"];
 
-  pairs.sort((a,b)=>{
-   const ai=priority.indexOf(a.quoteAsset);
-   const bi=priority.indexOf(b.quoteAsset);
-   return (ai<0?99:ai)-(bi<0?99:bi) ||
-    a.quoteAsset.localeCompare(b.quoteAsset);
+  pairs.sort((x,y)=>{
+   let xi=priority.indexOf(x.quoteAsset);
+   let yi=priority.indexOf(y.quoteAsset);
+   if(xi<0)xi=99;
+   if(yi<0)yi=99;
+   return xi-yi || x.quoteAsset.localeCompare(y.quoteAsset);
   });
-
-  const select=document.getElementById("pair-BTC");
-  if(!select)return;
-
-  const old=select.value;
 
   select.innerHTML="";
 
   pairs.forEach(p=>{
-   const option=document.createElement("option");
-   option.value=p.symbol;
-   option.textContent="BTC / "+p.quoteAsset;
-   select.appendChild(option);
+   const opt=document.createElement("option");
+   opt.value=p.symbol;
+   opt.textContent=a.base+" / "+p.quoteAsset;
+   select.appendChild(opt);
   });
 
   if(pairs.some(p=>p.symbol===old)){
    select.value=old;
+  }else if(pairs.some(p=>p.quoteAsset==="USDT")){
+   select.value=a.base+"USDT";
   }
 
-  btcPairsLoaded=true;
-
- }catch(e){
-  console.log("BTC pairs loading error",e);
+  if(!pairs.length){
+   select.innerHTML='<option value="">No active Spot pair</option>';
+  }
  }
 }
 
-/* EMA CALCULATION */
+/* INDICATORS */
 
-function ema(values,period){
+function EMA(values,period){
  let result=values[0];
  const k=2/(period+1);
-
  for(let i=1;i<values.length;i++){
   result=values[i]*k+result*(1-k);
  }
-
  return result;
 }
 
-/* ATR CALCULATION */
-
-function calculateATR(candles){
- const ranges=[];
-
+function ATR(candles){
+ const trs=[];
  for(let i=1;i<candles.length;i++){
   const high=Number(candles[i][2]);
   const low=Number(candles[i][3]);
-  const previousClose=Number(candles[i-1][4]);
-
-  const tr=Math.max(
+  const prev=Number(candles[i-1][4]);
+  trs.push(Math.max(
    high-low,
-   Math.abs(high-previousClose),
-   Math.abs(low-previousClose)
-  );
-
-  ranges.push(tr);
+   Math.abs(high-prev),
+   Math.abs(low-prev)
+  ));
  }
-
- const last=ranges.slice(-14);
-
+ const last=trs.slice(-ATR_PERIOD);
  return last.reduce((a,b)=>a+b,0)/last.length;
 }
 
-/* UPDATE COIN */
+/* MAIN MARKET ANALYSIS */
 
-async function updateCoin(c){
-
- const symbol=c.short==="BTC"?
-  (document.getElementById("pair-BTC")?.value||"BTCUSDT"):
-  c.symbol;
+async function updateAsset(a){
+ const symbol=document.getElementById("pair-"+a.base).value;
+ if(!symbol)throw Error("No pair selected");
 
  const [ticker,trades,candles]=await Promise.all([
   api("/api/v3/ticker/price?symbol="+symbol),
   api("/api/v3/aggTrades?symbol="+symbol+"&limit=1000"),
-  api("/api/v3/klines?symbol="+symbol+"&interval=15m&limit=30")
+  api("/api/v3/klines?symbol="+symbol+"&interval=15m&limit=40")
  ]);
 
  const price=Number(ticker.price);
+ const quote=symbol.slice(a.base.length);
 
- let buyVolume=0;
- let sellVolume=0;
+ /* FOOTPRINT */
+ let buy=0,sell=0;
 
  trades.forEach(t=>{
-  const volume=Number(t.p)*Number(t.q);
-
-  if(t.m===true){
-   sellVolume+=volume;
-  }else{
-   buyVolume+=volume;
-  }
+  const value=Number(t.p)*Number(t.q);
+  if(t.m) sell+=value;
+  else buy+=value;
  });
 
- const total=buyVolume+sellVolume;
-
- const buyPct=total>0?
-  buyVolume/total*100:50;
-
+ const total=buy+sell;
+ const buyPct=total?buy/total*100:50;
  const sellPct=100-buyPct;
 
- const closes=candles.map(k=>Number(k[4]));
+ /* USE CLOSED CANDLES ONLY */
+ const closed=candles.slice(0,-1);
+ const closes=closed.map(k=>Number(k[4]));
+ const lastCandle=closed[closed.length-1];
+ const previousCandles=closed.slice(-6,-1);
 
- const ema9=ema(closes.slice(-20),9);
- const ema21=ema(closes,21);
+ const fast=EMA(closes.slice(-20),9);
+ const slow=EMA(closes,21);
+ const atr=ATR(closed);
 
- const trendUp=ema9>ema21;
- const trendDown=ema9<ema21;
+ const emaUp=fast>slow;
+ const emaDown=fast<slow;
 
- const atr=calculateATR(candles);
+ /* VOLUME MOMENTUM */
+ const lastVolume=Number(lastCandle[7]);
+ const previousVolumes=previousCandles.map(k=>Number(k[7]));
+ const avgVolume=previousVolumes.reduce((x,y)=>x+y,0)/
+  Math.max(1,previousVolumes.length);
 
- /* ALWAYS CALCULATE ENTRY, SL AND SELL OUT */
+ const volumeRatio=avgVolume?lastVolume/avgVolume:1;
+ const volumeStrong=volumeRatio>=1.10;
+ const volumeWeak=volumeRatio<0.90;
 
- const risk=Math.max(
-  atr*1.5,
-  price*0.005
- );
+ const candleUp=Number(lastCandle[4])>Number(lastCandle[1]);
+ const candleDown=Number(lastCandle[4])<Number(lastCandle[1]);
 
+ /* TREND DECISION */
+ const pressureUp=buyPct>=55;
+ const pressureDown=sellPct>=55;
+
+ let trend="SIDEWAYS";
+ let trendText="مارکیٹ سائیڈ ویز";
+ let trendClass="side";
+ let detail="واضح سمت موجود نہیں";
+
+ if(pressureUp && emaUp && candleUp){
+  trend="UPWARD";
+  trendText="اوپر جانے کی کوشش";
+  trendClass="up";
+  detail=volumeStrong?
+   "خریدار مضبوط، EMA اوپر، حجم بھی سپورٹ کر رہا ہے":
+   "خریدار اور EMA اوپر، لیکن حجم کی تصدیق کمزور ہے";
+ }
+ else if(pressureDown && emaDown && candleDown){
+  trend="DOWNWARD";
+  trendText="نیچے جانے کی کوشش";
+  trendClass="down";
+  detail=volumeStrong?
+   "فروخت کنندگان مضبوط، EMA نیچے، حجم بھی سپورٹ کر رہا ہے":
+   "فروخت کا دباؤ اور EMA نیچے، حجم کی تصدیق کمزور ہے";
+ }
+ else if(
+  (pressureUp && emaDown) ||
+  (pressureDown && emaUp) ||
+  (pressureUp && candleDown) ||
+  (pressureDown && candleUp)
+ ){
+  trend="MIXED";
+  trendText="مختلف اشارے / احتیاط";
+  trendClass="mixed";
+  detail="Footprint اور دوسرے اشارے ایک دوسرے سے متفق نہیں";
+ }
+ else if(pressureUp || (emaUp && candleUp)){
+  trend="POSSIBLE UP";
+  trendText="اوپر جانے کا امکان";
+  trendClass="up";
+  detail="کچھ مثبت اشارے موجود ہیں، مکمل تصدیق نہیں";
+ }
+ else if(pressureDown || (emaDown && candleDown)){
+  trend="POSSIBLE DOWN";
+  trendText="نیچے جانے کا امکان";
+  trendClass="down";
+  detail="کچھ منفی اشارے موجود ہیں، مکمل تصدیق نہیں";
+ }
+
+ /* ENTRY / STOP LOSS / SELL OUT */
+ const risk=Math.max(atr*1.5,price*0.005);
  const entry=price;
  const stop=price-risk;
  const sellOut=price+(risk*1.5);
 
- /* SIGNAL CONDITIONS */
-
  let signal="WAIT - NO TRADE";
  let signalClass="wait";
 
- if(buyPct>=60 && trendUp){
-  signal="BUY SIGNAL";
+ if(trend==="UPWARD" && volumeStrong){
+  signal="BUY SIGNAL - CONFIRMED";
   signalClass="buy";
- }
- else if(sellPct>=60 && trendDown){
+ }else if(trend==="DOWNWARD" && volumeStrong){
   signal="SELL OUT / AVOID BUY";
   signalClass="sell";
- }
- else if(buyPct>=60 || sellPct>=60){
+ }else if(trend==="MIXED"){
   signal="MARKET CONFLICT - CAUTION";
   signalClass="conflict";
  }
 
- const id=c.short;
+ const id=a.base;
 
  document.getElementById("price-"+id).innerHTML=
-  "$"+money(price)+
-  "<br><span class='small'>Rs. "+
-  money(price*PKR_RATE)+"</span>";
+  fmt(price)+"<br><span class='small'>"+quote+"</span>";
 
  document.getElementById("buy-"+id).textContent=
   buyPct.toFixed(1);
-
  document.getElementById("sell-"+id).textContent=
   sellPct.toFixed(1);
 
  document.getElementById("bar-"+id).style.width=
   buyPct+"%";
 
- /* READINGS NOW ALWAYS VISIBLE */
+ document.getElementById("trend-"+id).textContent=trendText;
+ document.getElementById("trend-"+id).className=
+  "trend-result "+trendClass;
+
+ document.getElementById("trend-detail-"+id).textContent=detail;
+
+ document.getElementById("ema-"+id).textContent=
+  "EMA: "+(emaUp?"UP":emaDown?"DOWN":"FLAT");
+
+ document.getElementById("volume-"+id).textContent=
+  "VOLUME: "+volumeRatio.toFixed(2)+"x "+
+  (volumeStrong?"STRONG":volumeWeak?"LOW":"NORMAL");
 
  document.getElementById("entry-"+id).textContent=
-  money(entry);
+  fmt(entry)+" "+quote;
 
  document.getElementById("sl-"+id).textContent=
-  money(stop);
+  fmt(stop)+" "+quote;
 
  document.getElementById("out-"+id).textContent=
-  money(sellOut);
+  fmt(sellOut)+" "+quote;
 
- const signalBox=document.getElementById("signal-"+id);
+ const box=document.getElementById("signal-"+id);
+ box.textContent=signal;
+ box.className="signal "+signalClass;
 
- signalBox.textContent=signal;
- signalBox.className="signal "+signalClass;
-
- document.getElementById("time-"+id).textContent=
-  "Footprint: "+trades.length+
-  " recent trades | EMA: "+
-  (trendUp?"UP":trendDown?"DOWN":"FLAT")+
-  " | ATR: "+money(atr);
-
- if(id==="BTC"){
-  document.getElementById("pair-label-BTC").textContent=
-   "BITCOIN / "+symbol.replace("BTC","");
- }
+ document.getElementById("info-"+id).textContent=
+  "Pair: "+symbol+
+  " | Trades: "+trades.length+
+  " | ATR: "+fmt(atr)+
+  " | 15m analysis";
 }
 
-/* REFRESH ALL COINS */
+/* REFRESH */
 
 async function loadAll(){
  if(busy)return;
  busy=true;
 
  document.getElementById("status").textContent=
-  "Updating Binance Spot Market...";
+  "Updating all four markets...";
 
  try{
-  if(!btcPairsLoaded){
-   await loadBtcPairs();
+  if(!allSymbols.length){
+   await loadPairs();
   }
 
   const results=await Promise.allSettled(
-   COINS.map(c=>updateCoin(c))
+   ASSETS.map(a=>updateAsset(a))
   );
 
-  const success=results.filter(r=>
-   r.status==="fulfilled").length;
-
-  document.getElementById("status").textContent=
-   success+" / "+COINS.length+
-   " COINS UPDATED | "+
-   new Date().toLocaleTimeString();
+  let ok=0;
 
   results.forEach((r,i)=>{
-   if(r.status==="rejected"){
-    const id=COINS[i].short;
-    document.getElementById("signal-"+id).textContent=
-     "DATA UNAVAILABLE - RETRYING";
-    document.getElementById("signal-"+id).className=
-     "signal conflict";
+   const id=ASSETS[i].base;
+   if(r.status==="fulfilled"){
+    ok++;
+   }else{
+    const box=document.getElementById("signal-"+id);
+    box.textContent="DATA UNAVAILABLE - RETRY";
+    box.className="signal conflict";
+    document.getElementById("info-"+id).textContent=
+     "Selected pair data is temporarily unavailable";
    }
   });
+
+  document.getElementById("status").textContent=
+   ok+"/4 MARKETS UPDATED | "+
+   new Date().toLocaleTimeString();
 
  }catch(e){
   document.getElementById("status").textContent=
@@ -481,10 +482,8 @@ async function loadAll(){
  }
 }
 
-/* START */
-
 loadAll();
-setInterval(loadAll,REFRESH_TIME);
+setInterval(loadAll,REFRESH);
 
 </script>
 </body>
