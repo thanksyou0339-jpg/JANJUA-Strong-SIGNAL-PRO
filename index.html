@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -59,6 +60,30 @@ th{color:#39e6b0;background:#172b40}
 .live-reading strong{font-size:13px}
 .price-change{font-size:16px!important}
 .priority-note{color:#ffd166;font-size:11px;line-height:1.8}
+
+/* SELECTED COIN LABEL IN EVERY SECTION */
+.section-coin{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ background:#073c36;
+ border:1px solid #13c995;
+ border-radius:9px;
+ padding:10px 12px;
+ margin:0 0 12px;
+}
+.section-coin span{
+ color:#a8bdcf;
+ font-size:11px;
+}
+.section-coin strong{
+ color:#39e6b0;
+ font-size:15px;
+ font-weight:900;
+ direction:ltr;
+ text-align:left;
+}
 </style>
 </head>
 
@@ -89,6 +114,11 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <div class="card">
 
 <h2>LIVE CANDLESTICK ANALYSIS</h2>
+<div class="section-coin">
+<span>SELECTED COIN</span>
+<strong class="selectedPair">BTC / USDT</strong>
+</div>
+
 <div class="small">9 CANDLES | PATTERN RECOGNITION | PRICE TREND LINE</div>
 
 <label>SELECT CANDLE TIMEFRAME</label>
@@ -120,37 +150,30 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <small>LIVE CURRENT PRICE</small>
 <strong class="yellow" id="liveCandlePrice">--</strong>
 </div>
-
 <div class="box">
 <small>OPEN کے مقابلے میں فرق</small>
 <strong id="liveCandleDiff">--</strong>
 </div>
-
 <div class="box">
 <small>PRICE CHANGE %</small>
 <strong class="price-change" id="liveCandlePercent">--</strong>
 </div>
-
 <div class="box">
 <small>CANDLE STATUS</small>
 <strong id="liveCandleStatus">--</strong>
 </div>
-
 <div class="box">
 <small>CANDLE OPEN TIME (PKT)</small>
 <strong id="liveCandleOpenTime">--</strong>
 </div>
-
 <div class="box">
 <small>CANDLE CLOSE TIME (PKT)</small>
 <strong id="liveCandleCloseTime">--</strong>
 </div>
-
 <div class="box">
 <small>PAKISTAN CURRENT TIME</small>
 <strong id="livePakistanTime">--</strong>
 </div>
-
 <div class="box">
 <small>CANDLE REMAINING TIME</small>
 <strong class="yellow" id="liveCandleRemaining">--</strong>
@@ -162,10 +185,14 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 </div>
 </div>
 
-<!-- LIVE MARKET ANALYSIS MOVED INSIDE CANDLE CARD -->
 <div class="section-divider"></div>
 
+<!-- LIVE MARKET ANALYSIS -->
 <h2>LIVE MARKET ANALYSIS</h2>
+<div class="section-coin">
+<span>SELECTED COIN</span>
+<strong class="selectedPair">BTC / USDT</strong>
+</div>
 
 <div class="grid">
 <div class="box">
@@ -241,6 +268,11 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 </div>
 
 <h3>ہر کینڈل کا الگ نام اور تجزیہ</h3>
+<div class="section-coin">
+<span>SELECTED COIN</span>
+<strong class="selectedPair">BTC / USDT</strong>
+</div>
+
 <div class="pattern-list" id="patternList">
 <div class="pattern-item">Loading candle patterns...</div>
 </div>
@@ -262,7 +294,7 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <div class="signal wait" id="candleDecision">WAITING...</div>
 
 <div class="note">
-سبز کینڈل کا مطلب Close، Open سے اوپر ہے۔ سرخ کا مطلب Close، Open سے نیچے ہے۔ نیلی لائن کینڈلوں کی Close قیمتوں کو ملاتی ہے۔ سبز لائن اوپر اور سرخ لائن نیچے کی حرکت دکھاتی ہے۔ آخری کینڈل LIVE ہوسکتی ہے اور بند ہونے تک اس کا پیٹرن تبدیل ہوسکتا ہے۔ یہ تکنیکی اندازہ ہے، یقینی سگنل نہیں۔
+سبز کینڈل کا مطلب Close، Open سے اوپر ہے۔ سرخ کا مطلب Close، Open سے نیچے ہے۔ نیلی لائن کینڈلوں کی Close قیمتوں کو ملاتی ہے۔ آخری کینڈل LIVE ہوسکتی ہے اور بند ہونے تک اس کا پیٹرن تبدیل ہوسکتا ہے۔ یہ تکنیکی اندازہ ہے، یقینی سگنل نہیں۔
 </div>
 
 </div>
@@ -270,6 +302,10 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <!-- TODAY DAILY MARKET -->
 <div class="card">
 <h2>TODAY DAILY MARKET</h2>
+<div class="section-coin">
+<span>SELECTED COIN</span>
+<strong class="selectedPair">BTC / USDT</strong>
+</div>
 <div class="small">BINANCE UTC DAILY SESSION | LIVE HIGH / LOW</div>
 
 <div class="grid">
@@ -290,6 +326,10 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <!-- LAST FIVE DAYS -->
 <div class="card">
 <h2>LAST 5 COMPLETED DAYS</h2>
+<div class="section-coin">
+<span>SELECTED COIN</span>
+<strong class="selectedPair">BTC / USDT</strong>
+</div>
 <div class="small">ہر دن کا آغاز، بلند ترین قیمت، کم ترین قیمت اور اختتامی قیمت</div>
 
 <div class="tablewrap">
@@ -316,6 +356,10 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <!-- ENTRY / STOP LOSS / TAKE PROFIT -->
 <div class="card">
 <h2>ENTRY / STOP LOSS / TAKE PROFIT</h2>
+<div class="section-coin">
+<span>SELECTED COIN</span>
+<strong class="selectedPair">BTC / USDT</strong>
+</div>
 <div class="small">SPOT BUY PLAN | ATR BASED TECHNICAL LEVELS</div>
 
 <div class="grid">
@@ -339,6 +383,10 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <!-- PROFIT CALCULATOR -->
 <div class="card">
 <h2>SMART PROFIT CALCULATOR</h2>
+<div class="section-coin">
+<span>SELECTED COIN</span>
+<strong class="selectedPair">BTC / USDT</strong>
+</div>
 <div class="small">SELECTED COIN: <span id="calcCoin">BTC/USDT</span></div>
 
 <label>Investment Amount (USDT)</label>
@@ -406,6 +454,18 @@ function pkr(n){
  return "Rs. "+Number(n).toLocaleString("en-PK",{maximumFractionDigits:2});
 }
 
+/* UPDATE SELECTED COIN NAME IN ALL SECTIONS */
+function updateSelectedPairName(){
+ const symbol=el("coinSelect").value;
+ if(!symbol)return;
+
+ const pair=symbol.replace("USDT"," / USDT");
+
+ document.querySelectorAll(".selectedPair").forEach(item=>{
+  item.textContent=pair;
+ });
+}
+
 async function api(path){
  const hosts=[
   "https://api.binance.com",
@@ -434,7 +494,6 @@ async function loadPairs(){
   s.isSpotTradingAllowed===true
  );
 
- /* THESE COINS ALWAYS STAY AT THE TOP */
  const priority=[
   "BTCUSDT",
   "SOLUSDT",
@@ -474,6 +533,8 @@ async function loadPairs(){
 
  el("coinCount").textContent=
   allSymbols.length+" ACTIVE USDT SPOT PAIRS";
+
+ updateSelectedPairName();
 }
 
 function EMA(values,period){
@@ -662,7 +723,6 @@ function drawCandle(candles,timeframe){
   `;
  });
 
- /* DRAW TREND LINE */
  for(let i=1;i<trendPoints.length;i++){
   const a=trendPoints[i-1];
   const b=trendPoints[i];
@@ -710,7 +770,6 @@ function drawCandle(candles,timeframe){
 
  svg.innerHTML=html;
 
- /* PATTERN LIST */
  const list=el("patternList");
  list.innerHTML="";
 
@@ -1037,6 +1096,8 @@ function calculateAsset(){
 async function updateSelectedCoin(){
  const symbol=el("coinSelect").value;
 
+ updateSelectedPairName();
+
  const selected=allSymbols.find(s=>s.symbol===symbol);
  if(!selected)throw Error("Pair not found");
 
@@ -1219,6 +1280,7 @@ async function loadAll(){
  try{
   if(!allSymbols.length)await loadPairs();
 
+  updateSelectedPairName();
   await updateSelectedCoin();
 
  }catch(e){
@@ -1251,7 +1313,10 @@ for(let i=1;i<=100;i++){
 }
 
 /* EVENTS */
-el("coinSelect").addEventListener("change",loadAll);
+el("coinSelect").addEventListener("change",()=>{
+ updateSelectedPairName();
+ loadAll();
+});
 el("candleTimeframe").addEventListener("change",loadAll);
 el("amount").addEventListener("change",calculateAsset);
 el("buyfee").addEventListener("input",calculateAsset);
@@ -1261,6 +1326,7 @@ el("sellfee").addEventListener("input",calculateAsset);
 setInterval(updateLiveClock,1000);
 
 /* START */
+updateSelectedPairName();
 loadAll();
 setInterval(loadAll,REFRESH);
 </script>
