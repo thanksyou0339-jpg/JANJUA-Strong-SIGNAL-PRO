@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -9,14 +8,49 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:12px;background:#07111f;color:white;font-family:Arial,sans-serif}
+
 header,.card{background:#101e30;border:1px solid #29445d;border-radius:15px;padding:14px;margin-bottom:13px}
-header{text-align:center;background:linear-gradient(120deg,#102b49,#153d37)}
-h1{font-size:21px;color:#39e6b0}
+
+/* NEW COMPACT HEADER DESIGN */
+header{
+ text-align:center;
+ padding:8px 12px;
+ margin-bottom:13px;
+ border:1px solid #7663a8;
+ border-radius:12px;
+ background:linear-gradient(120deg,#17213e,#30234c,#12443f);
+ box-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+
+header h1{
+ font-size:21px;
+ color:#ffd778;
+ margin:3px 0 7px;
+ font-weight:900;
+ letter-spacing:.5px;
+ text-shadow:0 2px 8px rgba(255,215,120,.25);
+}
+
 h2{font-size:17px;color:#39e6b0;margin:4px 0 13px}
 h3{font-size:14px;color:#39e6b0}
+
 label{display:block;font-size:12px;color:#a8bdcf;margin-top:8px}
 .sub,.small,.note{font-size:11px;color:#a8bdcf;line-height:1.8}
-.admin{color:#ffd166;font-size:12px;margin-top:7px}
+
+.admin{
+ color:#80e8ff;
+ font-size:15px;
+ font-weight:900;
+ margin-top:4px;
+ text-shadow:0 1px 7px rgba(128,232,255,.25);
+}
+
+.pakistan-flag{
+ font-size:25px;
+ line-height:1;
+ margin-top:7px;
+}
+
 select,input{width:100%;padding:12px;background:#17324b;color:#39e6b0;border:1px solid #39e6b0;border-radius:8px;margin:7px 0;font-size:14px}
 button{width:100%;padding:13px;background:#13c995;color:#041b16;border:0;border-radius:9px;font-weight:bold;margin-top:8px}
 #status{text-align:center;color:#ffd166;font-size:12px;margin-top:12px}
@@ -91,9 +125,8 @@ th{color:#39e6b0;background:#172b40}
 
 <header>
 <h1>JANJUA STRONG SIGNAL PRO</h1>
-<div class="sub">BINANCE SPOT | MULTI TIMEFRAME | CANDLESTICK | FOOTPRINT</div>
-<div class="admin">Admin: Waqar Ali Janjua</div>
-<div class="admin">MADE IN PAKISTAN</div>
+<div class="admin">وقار علی</div>
+<div class="pakistan-flag">🇵🇰</div>
 </header>
 
 <!-- COIN SELECTION -->
@@ -430,7 +463,7 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 JANJUA STRONG SIGNAL PRO<br>
 BINANCE SPOT PUBLIC API<br>
 AUTO REFRESH: 60 SECONDS<br>
-MADE IN PAKISTAN
+<div class="pakistan-flag">🇵🇰</div>
 </div>
 
 <script>
