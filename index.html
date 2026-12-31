@@ -43,6 +43,7 @@ th{color:#39e6b0;background:#172b40}
 .footer{text-align:center;color:#8ca6ba;font-size:11px;padding:15px}
 .candle-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:#a8bdcf}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px}
+.trend-line-key{display:inline-block;width:23px;height:3px;background:#48c8ff;vertical-align:middle;margin-left:4px;border-radius:5px}
 .pattern-list{display:grid;grid-template-columns:1fr;gap:7px;margin-top:10px}
 .pattern-item{background:#172b40;border-radius:8px;padding:9px;font-size:11px;line-height:1.8}
 .pattern-item b{color:#39e6b0}
@@ -69,9 +70,10 @@ th{color:#39e6b0;background:#172b40}
 <div id="status">Connecting Binance...</div>
 </div>
 
+<!-- 1. CANDLESTICK ANALYSIS -->
 <div class="card">
 <h2>LIVE CANDLESTICK ANALYSIS</h2>
-<div class="small">9 CANDLES | PATTERN RECOGNITION | BUYERS VS SELLERS</div>
+<div class="small">9 CANDLES | PATTERN RECOGNITION | PRICE TREND LINE</div>
 
 <label>SELECT CANDLE TIMEFRAME</label>
 <select id="candleTimeframe">
@@ -90,6 +92,7 @@ th{color:#39e6b0;background:#172b40}
 <span><i class="dot" style="background:#20d99a"></i>BULLISH</span>
 <span><i class="dot" style="background:#f05b65"></i>BEARISH</span>
 <span><i class="dot" style="background:#ffd166"></i>DOJI</span>
+<span><i class="trend-line-key"></i>PRICE TREND LINE</span>
 </div>
 
 <div class="result">
@@ -119,52 +122,19 @@ th{color:#39e6b0;background:#172b40}
 
 <div class="signal wait" id="candleDecision">WAITING...</div>
 <div class="note">
-سبز کینڈل کا مطلب Close، Open سے اوپر ہے۔ سرخ کا مطلب Close، Open سے نیچے ہے۔ آخری کینڈل LIVE ہوسکتی ہے اور بند ہونے تک اس کا پیٹرن تبدیل ہوسکتا ہے۔ کینڈل پیٹرن تکنیکی اندازہ ہے، یقینی سگنل نہیں۔
+سبز کینڈل کا مطلب Close، Open سے اوپر ہے۔ سرخ کا مطلب Close، Open سے نیچے ہے۔ نیلی لائن کینڈلوں کی Close قیمتوں کو ملاتی ہے۔ سبز لائن اوپر اور سرخ لائن نیچے کی حرکت دکھاتی ہے۔ آخری کینڈل LIVE ہوسکتی ہے اور بند ہونے تک اس کا پیٹرن تبدیل ہوسکتا ہے۔ یہ تکنیکی اندازہ ہے، یقینی سگنل نہیں۔
 </div>
 </div>
 
-<div class="card">
-<h2>TODAY DAILY MARKET</h2>
-<div class="small">BINANCE UTC DAILY SESSION | LIVE HIGH / LOW</div>
-<div class="grid">
-<div class="box"><small>DAY OPEN</small><strong id="dayOpen">--</strong></div>
-<div class="box"><small>DAY HIGH</small><strong class="green" id="dayHigh">--</strong></div>
-<div class="box"><small>DAY LOW</small><strong class="red" id="dayLow">--</strong></div>
-<div class="box"><small>LIVE PRICE</small><strong class="yellow" id="dayClose">--</strong></div>
-<div class="box"><small>50% MIDPOINT</small><strong class="yellow" id="dayMid">--</strong></div>
-<div class="box"><small>PRICE POSITION</small><strong id="dayPosition">--</strong></div>
-</div>
-<div class="result">
-<small>آج Open سے موجودہ قیمت تک تبدیلی</small>
-<strong id="dayChange">--</strong>
-</div>
-</div>
-
-<div class="card">
-<h2>LAST 5 COMPLETED DAYS</h2>
-<div class="small">ہر دن کا آغاز، بلند ترین قیمت، کم ترین قیمت اور اختتامی قیمت</div>
-<div class="tablewrap">
-<table>
-<thead><tr>
-<th>DATE</th><th>OPEN</th><th>HIGH</th><th>LOW</th><th>CLOSE</th><th>CHANGE %</th>
-</tr></thead>
-<tbody id="historyBody"><tr><td colspan="6">Loading...</td></tr></tbody>
-</table>
-</div>
-<div class="grid">
-<div class="box"><small>5 DAYS HIGHEST</small><strong id="weekHigh">--</strong></div>
-<div class="box"><small>5 DAYS LOWEST</small><strong id="weekLow">--</strong></div>
-<div class="box"><small>5 DAYS CHANGE</small><strong id="weekChange">--</strong></div>
-<div class="box"><small>5 DAYS DIRECTION</small><strong id="weekTrend">--</strong></div>
-</div>
-</div>
-
+<!-- 2. LIVE MARKET ANALYSIS -->
 <div class="card">
 <h2>LIVE MARKET ANALYSIS</h2>
+
 <div class="grid">
 <div class="box"><small>BUYERS</small><strong class="green" id="buy">--</strong></div>
 <div class="box"><small>SELLERS</small><strong class="red" id="sell">--</strong></div>
 </div>
+
 <div class="bar"><div class="buybar" id="bar"></div></div>
 
 <div class="footprint-box">
@@ -192,12 +162,52 @@ th{color:#39e6b0;background:#172b40}
 <strong id="trend">ANALYZING...</strong>
 <div class="small" id="trendDetail">Waiting for data...</div>
 </div>
+
 <div class="grid">
 <div class="box"><small>EMA 9</small><strong id="ema9">--</strong></div>
 <div class="box"><small>EMA 21</small><strong id="ema21">--</strong></div>
 </div>
 </div>
 
+<!-- 3. TODAY DAILY MARKET -->
+<div class="card">
+<h2>TODAY DAILY MARKET</h2>
+<div class="small">BINANCE UTC DAILY SESSION | LIVE HIGH / LOW</div>
+<div class="grid">
+<div class="box"><small>DAY OPEN</small><strong id="dayOpen">--</strong></div>
+<div class="box"><small>DAY HIGH</small><strong class="green" id="dayHigh">--</strong></div>
+<div class="box"><small>DAY LOW</small><strong class="red" id="dayLow">--</strong></div>
+<div class="box"><small>LIVE PRICE</small><strong class="yellow" id="dayClose">--</strong></div>
+<div class="box"><small>50% MIDPOINT</small><strong class="yellow" id="dayMid">--</strong></div>
+<div class="box"><small>PRICE POSITION</small><strong id="dayPosition">--</strong></div>
+</div>
+<div class="result">
+<small>آج Open سے موجودہ قیمت تک تبدیلی</small>
+<strong id="dayChange">--</strong>
+</div>
+</div>
+
+<!-- 4. LAST FIVE DAYS -->
+<div class="card">
+<h2>LAST 5 COMPLETED DAYS</h2>
+<div class="small">ہر دن کا آغاز، بلند ترین قیمت، کم ترین قیمت اور اختتامی قیمت</div>
+<div class="tablewrap">
+<table>
+<thead><tr>
+<th>DATE</th><th>OPEN</th><th>HIGH</th><th>LOW</th><th>CLOSE</th><th>CHANGE %</th>
+</tr></thead>
+<tbody id="historyBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+</table>
+</div>
+<div class="grid">
+<div class="box"><small>5 DAYS HIGHEST</small><strong id="weekHigh">--</strong></div>
+<div class="box"><small>5 DAYS LOWEST</small><strong id="weekLow">--</strong></div>
+<div class="box"><small>5 DAYS CHANGE</small><strong id="weekChange">--</strong></div>
+<div class="box"><small>5 DAYS DIRECTION</small><strong id="weekTrend">--</strong></div>
+</div>
+</div>
+
+<!-- 5. ENTRY / STOP LOSS / TAKE PROFIT -->
 <div class="card">
 <h2>ENTRY / STOP LOSS / TAKE PROFIT</h2>
 <div class="small">SPOT BUY PLAN | ATR BASED TECHNICAL LEVELS</div>
@@ -217,6 +227,7 @@ th{color:#39e6b0;background:#172b40}
 <div class="note">یہ تکنیکی اندازے ہیں۔ مارکیٹ میں قیمت بدلنے سے انٹری، اسٹاپ لاس اور ٹارگٹ بھی تبدیل ہوسکتے ہیں۔</div>
 </div>
 
+<!-- 6. PROFIT CALCULATOR -->
 <div class="card">
 <h2>SMART PROFIT CALCULATOR</h2>
 <div class="small">SELECTED COIN: <span id="calcCoin">BTC/USDT</span></div>
@@ -390,10 +401,11 @@ function identifyPattern(k,prev){
    desc:"قیمت Open سے نیچے بند ہوئی؛ منفی کینڈل۔"};
 }
 
-/* NINE CANDLE CHART */
+/* NINE CANDLE CHART WITH PRICE TREND LINE */
 function drawCandle(candles,timeframe){
  const svg=el("candleChart");
  const data=candles.slice(-9);
+
  if(data.length<5){
   svg.innerHTML='<text x="210" y="120" fill="#ffd166" text-anchor="middle">Not enough candle data</text>';
   return;
@@ -401,29 +413,38 @@ function drawCandle(candles,timeframe){
 
  const top=55,bottom=218;
  const values=data.flatMap(k=>[+k[2],+k[3]]);
- const high=Math.max(...values),low=Math.min(...values);
+ const high=Math.max(...values);
+ const low=Math.min(...values);
  const range=high-low||1;
  const y=v=>bottom-(v-low)/range*(bottom-top);
+
  let html=`
  <line x1="8" y1="${top}" x2="412" y2="${top}" stroke="#30445a" stroke-dasharray="3 4"/>
  <line x1="8" y1="${bottom}" x2="412" y2="${bottom}" stroke="#30445a" stroke-dasharray="3 4"/>
  `;
+
  const patterns=[];
  const names=[];
+ const trendPoints=[];
 
  data.forEach((k,i)=>{
   const pattern=identifyPattern(k,i>0?data[i-1]:null);
   patterns.push(pattern);
   names.push(pattern.name);
+
   const o=+k[1],h=+k[2],l=+k[3],c=+k[4];
   const up=c>o,down=c<o;
   const color=up?"#20d99a":down?"#f05b65":"#ffd166";
   const x=24+i*46;
+
   const bodyTop=y(Math.max(o,c));
   const bodyBottom=y(Math.min(o,c));
   const bodyHeight=Math.max(2,bodyBottom-bodyTop);
   const live=Number(k[6])>=Date.now();
   const short=pattern.short.replace(/&/g,"");
+
+  trendPoints.push({x:x,y:y(c),close:c});
+
   html+=`
    <text x="${x}" y="15" text-anchor="middle" fill="${color}" font-size="8" font-weight="bold">${short}</text>
    <text x="${x}" y="29" text-anchor="middle" fill="${live?"#ffd166":"#8ca6ba"}" font-size="8">${live?"LIVE":"CLOSED"}</text>
@@ -433,55 +454,122 @@ function drawCandle(candles,timeframe){
   `;
  });
 
- html+=`<text x="210" y="263" text-anchor="middle" fill="#ffd166" font-size="11">${timeframe} | LAST ${data.length} CANDLES</text>`;
+ /* DRAW TREND LINE SEGMENTS */
+ for(let i=1;i<trendPoints.length;i++){
+  const a=trendPoints[i-1];
+  const b=trendPoints[i];
+
+  const lineColor=b.close>a.close?"#20d99a":
+                  b.close<a.close?"#f05b65":"#ffd166";
+
+  html+=`
+   <line x1="${a.x}" y1="${a.y}"
+         x2="${b.x}" y2="${b.y}"
+         stroke="${lineColor}"
+         stroke-width="3"
+         stroke-linecap="round"/>
+  `;
+ }
+
+ /* CLOSE PRICE POINTS */
+ trendPoints.forEach(p=>{
+  html+=`
+   <circle cx="${p.x}" cy="${p.y}" r="3.5"
+    fill="#48c8ff" stroke="#ffffff" stroke-width="1"/>
+  `;
+ });
+
+ /* OVERALL PRICE DIRECTION */
+ const firstClose=trendPoints[0].close;
+ const lastClose=trendPoints[trendPoints.length-1].close;
+ const changePct=((lastClose-firstClose)/firstClose)*100;
+
+ let overallTrend="SIDEWAYS";
+ let trendColor="#ffd166";
+
+ if(lastClose>firstClose){
+  overallTrend="UPWARD ↑";
+  trendColor="#20d99a";
+ }else if(lastClose<firstClose){
+  overallTrend="DOWNWARD ↓";
+  trendColor="#f05b65";
+ }
+
+ html+=`
+ <text x="210" y="263" text-anchor="middle"
+ fill="${trendColor}" font-size="11" font-weight="bold">
+ ${timeframe} | ${overallTrend} | ${changePct.toFixed(2)}%
+ </text>
+ `;
+
  svg.innerHTML=html;
 
+ /* CANDLE PATTERN LIST */
  const list=el("patternList");
  list.innerHTML="";
+
  patterns.forEach((p,i)=>{
   const item=document.createElement("div");
   item.className="pattern-item";
+
   const color=p.direction.includes("BULLISH")?"#35e6a0":
    p.direction.includes("BEARISH")?"#ff737b":"#ffd166";
-  item.innerHTML=`<b>CANDLE ${i+1}: ${p.name}</b> <span style="color:${color}">(${p.direction})</span><br>${p.desc}`;
+
+  item.innerHTML=`<b>CANDLE ${i+1}: ${p.name}</b>
+  <span style="color:${color}">(${p.direction})</span><br>${p.desc}`;
+
   list.appendChild(item);
  });
 
  const last=data[data.length-1];
- const prev=data[data.length-2];
  const latest=patterns[patterns.length-1];
  const lastLive=Number(last[6])>=Date.now();
- let trend="SIDEWAYS",decision="WAIT - NO CLEAR DIRECTION",desc="واضح رجحان موجود نہیں۔",color="#ffd166",cls="wait";
 
- const rising=+last[4]>+prev[4];
- const falling=+last[4]<+prev[4];
+ const color=overallTrend==="UPWARD ↑"?"#20d99a":
+  overallTrend==="DOWNWARD ↓"?"#f05b65":"#ffd166";
 
- if(latest.direction==="BULLISH"&&rising){
-  trend="UPWARD ↑";decision="BUYERS SHOWING STRENGTH";
-  desc="آخری کینڈل مثبت پیٹرن ہے اور پچھلی کینڈل کے مقابلے میں اوپر بند ہوئی۔";
-  color="#20d99a";cls="buy";
- }else if(latest.direction==="BEARISH"&&falling){
-  trend="DOWNWARD ↓";decision="SELLERS SHOWING STRENGTH";
-  desc="آخری کینڈل منفی پیٹرن ہے اور پچھلی کینڈل کے مقابلے میں نیچے بند ہوئی۔";
-  color="#f05b65";cls="sell";
- }else if(latest.direction==="NEUTRAL"){
-  trend="UNCERTAIN";decision="WAIT - NEUTRAL CANDLE";
-  desc="آخری کینڈل میں واضح سمت موجود نہیں۔";
+ let decision="WAIT - NO CLEAR DIRECTION";
+ let cls="wait";
+ let desc="";
+
+ if(overallTrend==="UPWARD ↑"){
+  desc="آخری 9 کینڈلز کی مجموعی Close قیمت اوپر گئی ہے۔ تبدیلی: "+changePct.toFixed(2)+"%";
+ }else if(overallTrend==="DOWNWARD ↓"){
+  desc="آخری 9 کینڈلز کی مجموعی Close قیمت نیچے گئی ہے۔ تبدیلی: "+changePct.toFixed(2)+"%";
  }else{
-  desc="مختلف اشارے موجود ہیں؛ اگلی کینڈل کی تصدیق کا انتظار کریں۔";
+  desc="آخری 9 کینڈلز میں مجموعی قیمت تقریباً ایک جیسی رہی ہے۔";
+ }
+
+ if(overallTrend==="UPWARD ↑"&&latest.direction==="BULLISH"){
+  decision="UPWARD TREND - BUYERS STRONG";
+  cls="buy";
+ }else if(overallTrend==="DOWNWARD ↓"&&latest.direction==="BEARISH"){
+  decision="DOWNWARD TREND - SELLERS STRONG";
+  cls="sell";
+ }else if(latest.direction==="NEUTRAL"){
+  decision="WAIT - NEUTRAL CANDLE";
+  cls="wait";
+ }else{
+  decision="MIXED SIGNAL - WAIT FOR CONFIRMATION";
+  cls="conflict";
  }
 
  el("candleTF").textContent=timeframe;
  el("candleType").textContent=latest.name+(lastLive?" (LIVE)":"");
  el("candleType").style.color=color;
+
  el("candlePower").textContent=latest.direction;
  el("candlePower").style.color=color;
- el("candleTrend").textContent=trend;
+
+ el("candleTrend").textContent=overallTrend;
  el("candleTrend").style.color=color;
+
  el("candleDecision").textContent=decision;
  el("candleDecision").className="signal "+cls;
+
  el("candleDescription").textContent=desc;
  el("candleSequence").textContent=names.join(" → ");
+
  el("candleOpen").textContent=fmt(+last[1]);
  el("candleClose").textContent=fmt(+last[4]);
  el("candleHigh").textContent=fmt(+last[2]);
@@ -494,6 +582,7 @@ function drawFootprint(buyPct,sellPct,buy,sell){
  const bx=10,by=17,width=320;
  const buyWidth=width*buyPct/100;
  const sellWidth=width-buyWidth;
+
  svg.innerHTML=`
  <rect x="${bx}" y="${by}" width="${width}" height="30" rx="6" fill="#e64c5b"/>
  <rect x="${bx}" y="${by}" width="${buyWidth}" height="30" rx="6" fill="#13c995"/>
@@ -506,6 +595,7 @@ function drawFootprint(buyPct,sellPct,buy,sell){
  <rect x="105" y="85" width="220" height="10" rx="4" fill="#48232d"/>
  <rect x="105" y="85" width="${220*sellPct/100}" height="10" rx="4" fill="#e64c5b"/>
  `;
+
  el("footBuyLabel").textContent="BUY "+buyPct.toFixed(1)+"%";
  el("footSellLabel").textContent="SELL "+sellPct.toFixed(1)+"%";
  el("footprintDetail").textContent=
@@ -520,6 +610,7 @@ function showHistory(daily){
  const today=daily.find(k=>Number(k[0])<=now&&Number(k[6])>=now);
  const body=el("historyBody");
  body.innerHTML="";
+
  if(!lastFive.length){
   body.innerHTML='<tr><td colspan="6">History unavailable</td></tr>';
  }else{
@@ -527,17 +618,24 @@ function showHistory(daily){
    const o=+k[1],h=+k[2],l=+k[3],c=+k[4];
    const change=(c/o-1)*100;
    const tr=document.createElement("tr");
+
    [dateText(+k[0]),fmt(o),fmt(h),fmt(l),fmt(c)].forEach(v=>{
-    const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+    const td=document.createElement("td");
+    td.textContent=v;
+    tr.appendChild(td);
    });
+
    const td=document.createElement("td");
    td.className=change>=0?"green":"red";
    td.textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
-   tr.appendChild(td);body.appendChild(tr);
+   tr.appendChild(td);
+   body.appendChild(tr);
   });
+
   const highs=lastFive.map(k=>+k[2]);
   const lows=lastFive.map(k=>+k[3]);
   const change=(+lastFive[4][4]/+lastFive[0][1]-1)*100;
+
   el("weekHigh").textContent=fmt(Math.max(...highs));
   el("weekLow").textContent=fmt(Math.min(...lows));
   el("weekChange").textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
@@ -545,9 +643,11 @@ function showHistory(daily){
   el("weekTrend").textContent=change>0?"UPWARD ↑":change<0?"DOWNWARD ↓":"SIDEWAYS";
   el("weekTrend").className=change>=0?"green":"red";
  }
+
  if(today){
   const o=+today[1],h=+today[2],l=+today[3],c=+today[4];
   const mid=(h+l)/2,pct=(c/o-1)*100;
+
   el("dayOpen").textContent=fmt(o);
   el("dayHigh").textContent=fmt(h);
   el("dayLow").textContent=fmt(l);
@@ -567,33 +667,46 @@ function netAt(capital,entry,exit,bf,sf){
  const sellFee=gross*sf;
  return gross-sellFee-capital-buyFee;
 }
+
 function targetPrice(entry,r,bf,sf){
  return entry*(1+bf+r)/(1-sf);
 }
+
 function calculateAsset(){
- const d=currentData;if(!d)return;
+ const d=currentData;
+ if(!d)return;
+
  const capital=+el("amount").value;
  const bf=+el("buyfee").value/100;
  const sf=+el("sellfee").value/100;
+
  if(!Number.isFinite(capital)||capital<=0||
  !Number.isFinite(bf)||!Number.isFinite(sf)||
  bf<0||sf<0||bf>=1||sf>=1)return;
+
  const be=targetPrice(d.entry,0,bf,sf);
+
  el("capital").textContent=pkr(capital*PKR_RATE);
  el("be").textContent=fmt(be)+" USDT";
+
  [0.02,0.03,0.05].forEach((r,i)=>{
   const target=targetPrice(d.entry,r,bf,sf);
   const profit=netAt(capital,d.entry,target,bf,sf);
+
   el(["tp1","tp2","tp3"][i]).textContent=
    fmt(target)+" USDT | +"+fmt(profit)+" USDT | "+pkr(profit*PKR_RATE);
  });
+
  const profit=netAt(capital,d.entry,d.target,bf,sf);
  const loss=netAt(capital,d.entry,d.stop,bf,sf);
  const current=netAt(capital,d.entry,d.price,bf,sf);
+
  el("profit").textContent=(profit>=0?"+":"")+pkr(profit*PKR_RATE);
  el("profit").className=profit>=0?"green":"red";
+
  el("loss").textContent=(loss>=0?"+":"")+pkr(loss*PKR_RATE);
  el("loss").className=loss>=0?"green":"red";
+
  el("current").textContent=(current>=0?"+":"")+pkr(current*PKR_RATE);
  el("current").className=current>=0?"green":"red";
 }
@@ -603,6 +716,7 @@ async function updateSelectedCoin(){
  const symbol=el("coinSelect").value;
  const selected=allSymbols.find(s=>s.symbol===symbol);
  if(!selected)throw Error("Pair not found");
+
  const timeframe=el("candleTimeframe").value;
 
  const [ticker,trades,candles,daily,depth,chartCandles]=await Promise.all([
@@ -618,11 +732,13 @@ async function updateSelectedCoin(){
 
  /* TRUE AGGREGATED TRADE PRESSURE */
  let buy=0,sell=0;
+
  trades.forEach(t=>{
   const value=+t.p*+t.q;
   if(t.m)sell+=value;
   else buy+=value;
  });
+
  const total=buy+sell;
  const buyPct=total?buy/total*100:50;
  const sellPct=100-buyPct;
@@ -635,6 +751,7 @@ async function updateSelectedCoin(){
  /* ORDER BOOK */
  const bid=depth.bids.reduce((s,x)=>s+(+x[0]*+x[1]),0);
  const ask=depth.asks.reduce((s,x)=>s+(+x[0]*+x[1]),0);
+
  el("bidLiq").textContent=fmt(bid)+" USDT";
  el("askLiq").textContent=fmt(ask)+" USDT";
  el("ratio").textContent=total?fmt(sell?buy/sell:buy):"--";
@@ -648,6 +765,7 @@ async function updateSelectedCoin(){
  /* MAIN 15 MINUTE EMA / ATR ANALYSIS */
  const closed=candles.slice(0,-1);
  const closes=closed.map(k=>+k[4]);
+
  if(closes.length<22)throw Error("Insufficient data");
 
  const fast=EMA(closes.slice(-20),9);
@@ -659,24 +777,37 @@ async function updateSelectedCoin(){
  const avgVol=previous.reduce((s,k)=>s+(+k[7]),0)/(previous.length||1);
  const volumeRatio=avgVol?lastVol/avgVol:1;
  const volumeStrong=volumeRatio>=1.1;
- const emaUp=fast>slow,emaDown=fast<slow;
+ const emaUp=fast>slow;
+ const emaDown=fast<slow;
  const candleUp=+last[4]>+last[1];
  const candleDown=+last[4]<+last[1];
  const pressureUp=buyPct>=55;
  const pressureDown=sellPct>=55;
 
- let trend="SIDEWAYS",detail="واضح رجحان موجود نہیں",trendClass="yellow";
+ let trend="SIDEWAYS";
+ let detail="واضح رجحان موجود نہیں";
+ let trendClass="yellow";
 
  if(pressureUp&&emaUp&&candleUp){
-  trend="BULLISH ↑";detail="خریدار اور EMA اوپر کی سمت ہیں";trendClass="green";
+  trend="BULLISH ↑";
+  detail="خریدار اور EMA اوپر کی سمت ہیں";
+  trendClass="green";
  }else if(pressureDown&&emaDown&&candleDown){
-  trend="BEARISH ↓";detail="فروخت کا دباؤ اور EMA نیچے کی سمت ہیں";trendClass="red";
+  trend="BEARISH ↓";
+  detail="فروخت کا دباؤ اور EMA نیچے کی سمت ہیں";
+  trendClass="red";
  }else if((pressureUp&&emaDown)||(pressureDown&&emaUp)){
-  trend="MIXED / CONFLICT";detail="خریداروں اور ٹیکنیکل اشاروں میں اختلاف";trendClass="yellow";
+  trend="MIXED / CONFLICT";
+  detail="خریداروں اور ٹیکنیکل اشاروں میں اختلاف";
+  trendClass="yellow";
  }else if(pressureUp||emaUp){
-  trend="POSSIBLE UP ↑";detail="کچھ مثبت اشارے موجود ہیں";trendClass="green";
+  trend="POSSIBLE UP ↑";
+  detail="کچھ مثبت اشارے موجود ہیں";
+  trendClass="green";
  }else if(pressureDown||emaDown){
-  trend="POSSIBLE DOWN ↓";detail="کچھ منفی اشارے موجود ہیں";trendClass="red";
+  trend="POSSIBLE DOWN ↓";
+  detail="کچھ منفی اشارے موجود ہیں";
+  trendClass="red";
  }
 
  el("trend").textContent=trend;
@@ -691,23 +822,32 @@ async function updateSelectedCoin(){
  const entry=price;
  const stop=Math.max(0,entry-risk);
  const target=entry+risk*1.5;
+
  el("entry").textContent=fmt(entry)+" USDT";
  el("stop").textContent=fmt(stop)+" USDT";
  el("target").textContent=fmt(target)+" USDT";
 
- let signal="WAIT - NO TRADE",cls="wait";
+ let signal="WAIT - NO TRADE";
+ let cls="wait";
+
  if(trend==="BULLISH ↑"&&volumeStrong){
-  signal="BUY SETUP - CONFIRM PRICE";cls="buy";
+  signal="BUY SETUP - CONFIRM PRICE";
+  cls="buy";
  }else if(trend==="BEARISH ↓"&&volumeStrong){
-  signal="AVOID BUY / BE CAREFUL";cls="sell";
+  signal="AVOID BUY / BE CAREFUL";
+  cls="sell";
  }else if(trend==="MIXED / CONFLICT"){
-  signal="MARKET CONFLICT - WAIT";cls="conflict";
+  signal="MARKET CONFLICT - WAIT";
+  cls="conflict";
  }
+
  el("signal").textContent=signal;
  el("signal").className="signal "+cls;
+
  el("calcCoin").textContent=selected.baseAsset+"/USDT";
  currentData={price,entry,stop,target};
  calculateAsset();
+
  el("status").textContent="LIVE UPDATED | "+new Date().toLocaleTimeString();
 }
 
@@ -715,7 +855,9 @@ async function updateSelectedCoin(){
 async function loadAll(){
  if(busy)return;
  busy=true;
+
  el("status").textContent="Updating Binance data...";
+
  try{
   if(!allSymbols.length)await loadPairs();
   await updateSelectedCoin();
@@ -726,13 +868,16 @@ async function loadAll(){
   el("signal").className="signal conflict";
   el("candleDecision").textContent="CANDLE DATA UNAVAILABLE";
   el("candleDecision").className="signal conflict";
- }finally{busy=false;}
+ }finally{
+  busy=false;
+ }
 }
 
 /* INVESTMENT AMOUNTS */
 for(let i=1;i<=100;i++){
  const o=document.createElement("option");
- o.value=i;o.textContent=i+" USDT";
+ o.value=i;
+ o.textContent=i+" USDT";
  if(i===10)o.selected=true;
  el("amount").appendChild(o);
 }
