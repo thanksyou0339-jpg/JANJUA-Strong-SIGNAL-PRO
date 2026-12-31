@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -12,6 +13,7 @@ header{text-align:center;background:linear-gradient(120deg,#102b49,#153d37)}
 h1{font-size:21px;color:#39e6b0}
 h2{font-size:17px;color:#39e6b0;margin:4px 0 13px}
 h3{font-size:14px;color:#39e6b0}
+label{display:block;font-size:12px;color:#a8bdcf;margin-top:8px}
 .sub,.small,.note{font-size:11px;color:#a8bdcf;line-height:1.8}
 .admin{color:#ffd166;font-size:12px;margin-top:7px}
 select,input{width:100%;padding:12px;background:#17324b;color:#39e6b0;border:1px solid #39e6b0;border-radius:8px;margin:7px 0;font-size:14px}
@@ -40,33 +42,109 @@ th{color:#39e6b0;background:#172b40}
 .result small{display:block;color:#a8bdcf;margin-bottom:6px}
 .result strong{font-size:15px;overflow-wrap:anywhere}
 .footer{text-align:center;color:#8ca6ba;font-size:11px;padding:15px}
+.candle-legend{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:#a8bdcf}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>JANJUA STRONG SIGNAL PRO</h1>
-<div class="sub">BINANCE SPOT | DAILY CANDLE | FOOTPRINT</div>
+<div class="sub">BINANCE SPOT | MULTI TIMEFRAME | FOOTPRINT</div>
 <div class="admin">Admin: Waqar Ali Janjua</div>
 <div class="admin">MADE IN PAKISTAN</div>
 </header>
 
 <div class="card">
 <h2>SELECT YOUR COIN</h2>
-<select id="coinSelect"><option value="BTCUSDT">BTC / USDT</option></select>
+<select id="coinSelect">
+<option value="BTCUSDT">BTC / USDT</option>
+</select>
 <div class="small" id="coinCount">Loading coins...</div>
 <button onclick="loadAll()">REFRESH MARKET</button>
 <div id="status">Connecting Binance...</div>
 </div>
 
+<!-- FOUR CANDLE ANALYSIS -->
 <div class="card">
-<h2>TODAY DAILY CANDLE</h2>
-<div class="small">BINANCE UTC DAILY SESSION | LIVE HIGH / LOW</div>
+<h2>LIVE CANDLESTICK ANALYSIS</h2>
+<div class="small">FOUR CANDLES | BUYERS VS SELLERS</div>
+
+<label>SELECT CANDLE TIMEFRAME</label>
+<select id="candleTimeframe" onchange="loadAll()">
+<option value="15m" selected>15 MINUTES</option>
+<option value="1h">1 HOUR</option>
+<option value="1d">1 DAY</option>
+</select>
+
 <div class="chart">
-<svg id="candleChart" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
-<text x="160" y="100" fill="#a8bdcf" text-anchor="middle">Loading candle...</text>
+<svg id="candleChart" viewBox="0 0 360 265"
+xmlns="http://www.w3.org/2000/svg">
+<text x="180" y="120" fill="#a8bdcf"
+text-anchor="middle">Loading candles...</text>
 </svg>
 </div>
+
+<div class="candle-legend">
+<span><i class="dot" style="background:#20d99a"></i>BULLISH</span>
+<span><i class="dot" style="background:#f05b65"></i>BEARISH</span>
+<span><i class="dot" style="background:#ffd166"></i>DOJI</span>
+</div>
+
+<div class="result">
+<small>FOUR CANDLES SEQUENCE</small>
+<strong id="candleSequence">Waiting for data...</strong>
+<div class="small" id="candleDescription">Analyzing candle movement...</div>
+</div>
+
+<div class="grid">
+<div class="box">
+<small>TIMEFRAME</small>
+<strong id="candleTF">15m</strong>
+</div>
+<div class="box">
+<small>LATEST CANDLE</small>
+<strong id="candleType">--</strong>
+</div>
+<div class="box">
+<small>BUYER / SELLER</small>
+<strong id="candlePower">--</strong>
+</div>
+<div class="box">
+<small>CANDLE TREND</small>
+<strong id="candleTrend">--</strong>
+</div>
+</div>
+
+<div class="grid">
+<div class="box">
+<small>LAST CANDLE OPEN</small>
+<strong id="candleOpen">--</strong>
+</div>
+<div class="box">
+<small>LAST CANDLE CLOSE</small>
+<strong id="candleClose">--</strong>
+</div>
+<div class="box">
+<small>LAST CANDLE HIGH</small>
+<strong id="candleHigh">--</strong>
+</div>
+<div class="box">
+<small>LAST CANDLE LOW</small>
+<strong id="candleLow">--</strong>
+</div>
+</div>
+
+<div class="signal wait" id="candleDecision">WAITING...</div>
+<div class="note">
+نوٹ: آخری کینڈل لائیو بن رہی ہوتی ہے۔ بند ہونے تک اس کا رنگ اور رجحان تبدیل ہوسکتا ہے۔ کینڈل کا رنگ اس کے Open اور Close سے معلوم ہوتا ہے، حقیقی خریداروں کی تعداد سے نہیں۔
+</div>
+</div>
+
+<!-- DAILY MARKET -->
+<div class="card">
+<h2>TODAY DAILY MARKET</h2>
+<div class="small">BINANCE UTC DAILY SESSION | LIVE HIGH / LOW</div>
 <div class="grid">
 <div class="box"><small>DAY OPEN</small><strong id="dayOpen">--</strong></div>
 <div class="box"><small>DAY HIGH</small><strong class="green" id="dayHigh">--</strong></div>
@@ -81,6 +159,7 @@ th{color:#39e6b0;background:#172b40}
 </div>
 </div>
 
+<!-- HISTORY -->
 <div class="card">
 <h2>LAST 5 COMPLETED DAYS</h2>
 <div class="small">ہر دن کا آغاز، بلند ترین قیمت، کم ترین قیمت اور اختتامی قیمت</div>
@@ -104,6 +183,7 @@ th{color:#39e6b0;background:#172b40}
 </div>
 </div>
 
+<!-- LIVE ANALYSIS -->
 <div class="card">
 <h2>LIVE MARKET ANALYSIS</h2>
 <div class="grid">
@@ -133,6 +213,7 @@ th{color:#39e6b0;background:#172b40}
 </div>
 </div>
 
+<!-- TRADE LEVELS -->
 <div class="card">
 <h2>ENTRY / STOP LOSS / TAKE PROFIT</h2>
 <div class="small">SPOT BUY PLAN | ATR BASED TECHNICAL LEVELS</div>
@@ -152,6 +233,7 @@ th{color:#39e6b0;background:#172b40}
 <div class="note">یہ تکنیکی اندازے ہیں۔ مارکیٹ میں قیمت بدلنے سے انٹری، اسٹاپ لاس اور ٹارگٹ بھی تبدیل ہوسکتے ہیں۔</div>
 </div>
 
+<!-- PROFIT CALCULATOR -->
 <div class="card">
 <h2>SMART PROFIT CALCULATOR</h2>
 <div class="small">SELECTED COIN: <span id="calcCoin">BTC/USDT</span></div>
@@ -209,6 +291,7 @@ function pkr(n){
  if(!Number.isFinite(n))return "--";
  return "Rs. "+Number(n).toLocaleString("en-PK",{maximumFractionDigits:2});
 }
+
 async function api(path){
  const hosts=[
  "https://api.binance.com",
@@ -227,11 +310,13 @@ async function api(path){
 
 async function loadPairs(){
  const data=await api("/api/v3/exchangeInfo");
+
  allSymbols=data.symbols.filter(s=>
   s.status==="TRADING"&&
   s.quoteAsset==="USDT"&&
   s.isSpotTradingAllowed===true
  );
+
  allSymbols.sort((a,b)=>a.baseAsset.localeCompare(b.baseAsset));
 
  const select=el("coinSelect");
@@ -275,30 +360,129 @@ function dateText(t){
  return new Date(t).toISOString().slice(0,10);
 }
 
-function drawCandle(open,high,low,close,mid){
+/* FOUR CANDLE CHART */
+function drawCandle(candles,timeframe){
+
  const svg=el("candleChart");
- const top=25,bottom=185;
+ const data=candles.slice(-4);
+
+ if(data.length<4){
+  svg.innerHTML='<text x="180" y="120" fill="#ffd166" text-anchor="middle">Not enough candle data</text>';
+  return;
+ }
+
+ const top=65,bottom=210;
+ const values=data.flatMap(k=>[+k[2],+k[3]]);
+ const high=Math.max(...values);
+ const low=Math.min(...values);
  const range=high-low||1;
- const y=v=>bottom-(v-low)/(range)* (bottom-top);
- const up=close>=open;
- const color=up?"#20d99a":"#f05b65";
- const bodyTop=y(Math.max(open,close));
- const bodyBottom=y(Math.min(open,close));
- const bodyHeight=Math.max(2,bodyBottom-bodyTop);
- const midY=y(mid);
- svg.innerHTML=`
- <line x1="12" y1="${top}" x2="308" y2="${top}" stroke="#30445a" stroke-dasharray="3 4"/>
- <line x1="12" y1="${bottom}" x2="308" y2="${bottom}" stroke="#30445a" stroke-dasharray="3 4"/>
- <line x1="12" y1="${midY}" x2="308" y2="${midY}" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="5 3"/>
- <text x="305" y="${Math.max(12,midY-5)}" text-anchor="end" font-size="10" fill="#ffd166">50% MID</text>
- <line x1="160" y1="${y(high)}" x2="160" y2="${y(low)}" stroke="${color}" stroke-width="3"/>
- <rect x="139" y="${bodyTop}" width="42" height="${bodyHeight}" fill="${color}" rx="2"/>
- <text x="12" y="15" fill="#20d99a" font-size="10">HIGH ${fmt(high)}</text>
- <text x="12" y="208" fill="#f05b65" font-size="10">LOW ${fmt(low)}</text>
- <text x="308" y="218" fill="#ffd166" text-anchor="end" font-size="9">TODAY LIVE CANDLE</text>
+ const y=v=>bottom-(v-low)/range*(bottom-top);
+
+ let html=`
+ <line x1="12" y1="${top}" x2="348" y2="${top}" stroke="#30445a" stroke-dasharray="3 4"/>
+ <line x1="12" y1="${bottom}" x2="348" y2="${bottom}" stroke="#30445a" stroke-dasharray="3 4"/>
  `;
+
+ const types=[];
+ const details=[];
+
+ data.forEach((k,i)=>{
+
+  const o=+k[1];
+  const h=+k[2];
+  const l=+k[3];
+  const c=+k[4];
+
+  const x=48+i*88;
+  const up=c>o;
+  const down=c<o;
+
+  const type=up?"BULLISH":down?"BEARISH":"DOJI";
+  const color=up?"#20d99a":down?"#f05b65":"#ffd166";
+
+  types.push(type);
+  details.push({o,h,l,c,type});
+
+  const bodyTop=y(Math.max(o,c));
+  const bodyBottom=y(Math.min(o,c));
+  const bodyHeight=Math.max(3,bodyBottom-bodyTop);
+
+  const timeLabel=i===3?"LIVE":"CLOSED";
+
+  html+=`
+  <text x="${x}" y="17" text-anchor="middle"
+   fill="${color}" font-size="10" font-weight="bold">${type}</text>
+
+  <text x="${x}" y="33" text-anchor="middle"
+   fill="#a8bdcf" font-size="9">${timeLabel}</text>
+
+  <line x1="${x}" y1="${y(h)}" x2="${x}" y2="${y(l)}"
+   stroke="${color}" stroke-width="3"/>
+
+  <rect x="${x-13}" y="${bodyTop}" width="26"
+   height="${bodyHeight}" fill="${color}" rx="2"/>
+
+  <text x="${x}" y="230" text-anchor="middle"
+   fill="#a8bdcf" font-size="10">CANDLE ${i+1}</text>
+  `;
+ });
+
+ const last=details[3];
+ const previous=details[2];
+
+ let trend="SIDEWAYS";
+ let decision="WAIT - NO CLEAR DIRECTION";
+ let color="#ffd166";
+ let description="مارکیٹ میں واضح سمت موجود نہیں۔";
+
+ if(last.c>previous.c&&last.type==="BULLISH"){
+  trend="UPWARD ↑";
+  decision="BUYERS SHOWING STRENGTH";
+  color="#20d99a";
+  description="آخری کینڈل پچھلی کینڈل کے مقابلے میں اوپر بند ہوئی ہے۔ خریداروں کا رجحان مثبت ہے۔";
+ }
+ else if(last.c<previous.c&&last.type==="BEARISH"){
+  trend="DOWNWARD ↓";
+  decision="SELLERS SHOWING STRENGTH";
+  color="#f05b65";
+  description="آخری کینڈل پچھلی کینڈل کے مقابلے میں نیچے بند ہوئی ہے۔ فروخت کا دباؤ موجود ہے۔";
+ }
+ else if(last.type==="DOJI"){
+  trend="UNCERTAIN";
+  decision="WAIT - DOJI CANDLE";
+  description="آخری کینڈل میں خریدار اور فروخت کنندگان کے درمیان غیر یقینی صورتحال ہے۔";
+ }
+
+ svg.innerHTML=html;
+
+ el("candleTF").textContent=timeframe;
+ el("candleType").textContent=last.type;
+ el("candleType").style.color=color;
+
+ el("candleTrend").textContent=trend;
+ el("candleTrend").style.color=color;
+
+ el("candlePower").textContent=
+ last.type==="BULLISH"?"BUYERS":
+ last.type==="BEARISH"?"SELLERS":"BALANCED";
+
+ el("candleDecision").textContent=decision;
+ el("candleDecision").style.color=color;
+ el("candleDecision").className="signal "+
+ (trend==="UPWARD ↑"?"buy":trend==="DOWNWARD ↓"?"sell":"wait");
+
+ el("candleDescription").textContent=description;
+
+ el("candleSequence").textContent=
+ types.join(" → ");
+
+ el("candleOpen").textContent=fmt(last.o);
+ el("candleClose").textContent=fmt(last.c);
+ el("candleHigh").textContent=fmt(last.h);
+ el("candleLow").textContent=fmt(last.l);
 }
 
+/* DAILY HISTORY */
 function showHistory(daily){
  const now=Date.now();
  const completed=daily.filter(k=>Number(k[6])<now);
@@ -310,59 +494,65 @@ function showHistory(daily){
 
  if(!lastFive.length){
   body.innerHTML='<tr><td colspan="6">History unavailable</td></tr>';
-  return;
- }
+ }else{
 
- lastFive.forEach(k=>{
-  const o=+k[1],h=+k[2],l=+k[3],c=+k[4];
-  const change=(c/o-1)*100;
-  const tr=document.createElement("tr");
-  [dateText(+k[0]),fmt(o),fmt(h),fmt(l),fmt(c)].forEach(v=>{
+  lastFive.forEach(k=>{
+   const o=+k[1],h=+k[2],l=+k[3],c=+k[4];
+   const change=(c/o-1)*100;
+   const tr=document.createElement("tr");
+
+   [dateText(+k[0]),fmt(o),fmt(h),fmt(l),fmt(c)].forEach(v=>{
+    const td=document.createElement("td");
+    td.textContent=v;
+    tr.appendChild(td);
+   });
+
    const td=document.createElement("td");
-   td.textContent=v;
+   td.className=change>=0?"green":"red";
+   td.textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
    tr.appendChild(td);
+   body.appendChild(tr);
   });
-  const td=document.createElement("td");
-  td.className=change>=0?"green":"red";
-  td.textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
-  tr.appendChild(td);
-  body.appendChild(tr);
- });
 
- const highs=lastFive.map(k=>+k[2]);
- const lows=lastFive.map(k=>+k[3]);
- const change=(+lastFive[4][4]/+lastFive[0][1]-1)*100;
+  const highs=lastFive.map(k=>+k[2]);
+  const lows=lastFive.map(k=>+k[3]);
+  const change=(+lastFive[4][4]/+lastFive[0][1]-1)*100;
 
- el("weekHigh").textContent=fmt(Math.max(...highs));
- el("weekLow").textContent=fmt(Math.min(...lows));
- el("weekChange").textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
- el("weekChange").className=change>=0?"green":"red";
- el("weekTrend").textContent=change>0?"UPWARD ↑":change<0?"DOWNWARD ↓":"SIDEWAYS";
- el("weekTrend").className=change>=0?"green":"red";
+  el("weekHigh").textContent=fmt(Math.max(...highs));
+  el("weekLow").textContent=fmt(Math.min(...lows));
+  el("weekChange").textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
+  el("weekChange").className=change>=0?"green":"red";
+  el("weekTrend").textContent=change>0?"UPWARD ↑":change<0?"DOWNWARD ↓":"SIDEWAYS";
+  el("weekTrend").className=change>=0?"green":"red";
+ }
 
  if(today){
   const o=+today[1],h=+today[2],l=+today[3],c=+today[4];
   const mid=(h+l)/2;
   const pct=(c/o-1)*100;
+
   el("dayOpen").textContent=fmt(o);
   el("dayHigh").textContent=fmt(h);
   el("dayLow").textContent=fmt(l);
   el("dayClose").textContent=fmt(c);
   el("dayMid").textContent=fmt(mid);
+
   el("dayChange").textContent=(pct>=0?"+":"")+pct.toFixed(2)+"%";
   el("dayChange").className=pct>=0?"green":"red";
+
   el("dayPosition").textContent=c>mid?"ABOVE 50% ↑":c<mid?"BELOW 50% ↓":"AT 50%";
   el("dayPosition").className=c>mid?"green":c<mid?"red":"yellow";
-  drawCandle(o,h,l,c,mid);
  }
 }
 
+/* PROFIT CALCULATOR */
 function netAt(capital,entry,exit,bf,sf){
  const buyFee=capital*bf;
  const gross=capital*exit/entry;
  const sellFee=gross*sf;
  return gross-sellFee-capital-buyFee;
 }
+
 function targetPrice(entry,r,bf,sf){
  return entry*(1+bf+r)/(1-sf);
 }
@@ -386,6 +576,7 @@ function calculateAsset(){
  [0.02,0.03,0.05].forEach((r,i)=>{
   const target=targetPrice(d.entry,r,bf,sf);
   const profit=netAt(capital,d.entry,target,bf,sf);
+
   el(["tp1","tp2","tp3"][i]).textContent=
    fmt(target)+" USDT | +"+fmt(profit)+" USDT | "+pkr(profit*PKR_RATE);
  });
@@ -396,26 +587,43 @@ function calculateAsset(){
 
  el("profit").textContent=(profit>=0?"+":"")+pkr(profit*PKR_RATE);
  el("profit").className=profit>=0?"green":"red";
- el("loss").textContent=pkr(loss*PKR_RATE);
+
+ el("loss").textContent=(loss>=0?"+":"")+pkr(loss*PKR_RATE);
  el("loss").className=loss>=0?"green":"red";
+
  el("current").textContent=(current>=0?"+":"")+pkr(current*PKR_RATE);
  el("current").className=current>=0?"green":"red";
 }
 
+/* LIVE COIN UPDATE */
 async function updateSelectedCoin(){
+
  const symbol=el("coinSelect").value;
  const selected=allSymbols.find(s=>s.symbol===symbol);
  if(!selected)throw Error("Pair not found");
 
- const [ticker,trades,candles,daily,depth]=await Promise.all([
+ const timeframe=el("candleTimeframe").value;
+
+ const [ticker,trades,candles,daily,depth,chartCandles]=await Promise.all([
+
   api("/api/v3/ticker/price?symbol="+symbol),
+
   api("/api/v3/aggTrades?symbol="+symbol+"&limit=1000"),
+
   api("/api/v3/klines?symbol="+symbol+"&interval=15m&limit=50"),
-  api("/api/v3/klines?symbol="+symbol+"&interval=1d&limit=6"),
-  api("/api/v3/depth?symbol="+symbol+"&limit=100")
+
+  api("/api/v3/klines?symbol="+symbol+"&interval=1d&limit=7"),
+
+  api("/api/v3/depth?symbol="+symbol+"&limit=100"),
+
+  api("/api/v3/klines?symbol="+symbol+
+  "&interval="+timeframe+"&limit=4")
+
  ]);
 
  const price=+ticker.price;
+
+ /* FOOTPRINT */
  let buy=0,sell=0;
 
  trades.forEach(t=>{
@@ -428,21 +636,28 @@ async function updateSelectedCoin(){
  const buyPct=total?buy/total*100:50;
  const sellPct=100-buyPct;
 
- // Order book liquidity, top 100 levels
- const bid=depth.bids.reduce((s,x)=>s+(+x[0]*+x[1]),0);
- const ask=depth.asks.reduce((s,x)=>s+(+x[0]*+x[1]),0);
-
  el("buy").textContent=buyPct.toFixed(1)+"%";
  el("sell").textContent=sellPct.toFixed(1)+"%";
  el("bar").style.width=buyPct+"%";
+
+ /* ORDER BOOK */
+ const bid=depth.bids.reduce((s,x)=>s+(+x[0]*+x[1]),0);
+ const ask=depth.asks.reduce((s,x)=>s+(+x[0]*+x[1]),0);
+
  el("bidLiq").textContent=fmt(bid)+" USDT";
  el("askLiq").textContent=fmt(ask)+" USDT";
- el("ratio").textContent=total?fmt(buy/sell||0):"--";
+ el("ratio").textContent=total?fmt(sell?buy/sell:buy):"--";
 
+ /* CANDLE CHART */
+ drawCandle(chartCandles,timeframe);
+
+ /* DAILY HISTORY */
  showHistory(daily);
 
+ /* EMA / ATR */
  const closed=candles.slice(0,-1);
  const closes=closed.map(k=>+k[4]);
+
  if(closes.length<22)throw Error("Insufficient data");
 
  const fast=EMA(closes.slice(-20),9);
@@ -451,8 +666,10 @@ async function updateSelectedCoin(){
 
  const last=closed[closed.length-1];
  const previous=closed.slice(-6,-1);
+
  const lastVol=+last[7];
  const avgVol=previous.reduce((s,k)=>s+(+k[7]),0)/(previous.length||1);
+
  const volumeRatio=avgVol?lastVol/avgVol:1;
  const volumeStrong=volumeRatio>=1.1;
 
@@ -463,7 +680,8 @@ async function updateSelectedCoin(){
  const pressureUp=buyPct>=55;
  const pressureDown=sellPct>=55;
 
- let trend="SIDEWAYS",detail="واضح رجحان موجود نہیں";
+ let trend="SIDEWAYS";
+ let detail="واضح رجحان موجود نہیں";
  let trendClass="yellow";
 
  if(pressureUp&&emaUp&&candleUp){
@@ -495,7 +713,7 @@ async function updateSelectedCoin(){
  el("ema21").textContent=fmt(slow);
  el("volume").textContent=volumeRatio.toFixed(2)+"x "+(volumeStrong?"STRONG":"NORMAL");
 
- // Spot long entry levels
+ /* ENTRY / STOP LOSS / TARGET */
  const risk=Math.max(atr*1.5,price*0.005);
  const entry=price;
  const stop=Math.max(0,entry-risk);
@@ -506,6 +724,7 @@ async function updateSelectedCoin(){
  el("target").textContent=fmt(target)+" USDT";
 
  let signal="WAIT - NO TRADE",cls="wait";
+
  if(trend==="BULLISH ↑"&&volumeStrong){
   signal="BUY SETUP - CONFIRM PRICE";
   cls="buy";
@@ -516,6 +735,7 @@ async function updateSelectedCoin(){
   signal="MARKET CONFLICT - WAIT";
   cls="conflict";
  }
+
  el("signal").textContent=signal;
  el("signal").className="signal "+cls;
 
@@ -524,13 +744,17 @@ async function updateSelectedCoin(){
  currentData={price,entry,stop,target};
  calculateAsset();
 
- el("status").textContent="LIVE UPDATED | "+new Date().toLocaleTimeString();
+ el("status").textContent=
+ "LIVE UPDATED | "+new Date().toLocaleTimeString();
 }
 
+/* MAIN REFRESH */
 async function loadAll(){
  if(busy)return;
  busy=true;
+
  el("status").textContent="Updating Binance data...";
+
  try{
   if(!allSymbols.length)await loadPairs();
   await updateSelectedCoin();
@@ -539,11 +763,14 @@ async function loadAll(){
   el("status").textContent="DATA ERROR | Internet / Binance API check کریں";
   el("signal").textContent="DATA UNAVAILABLE";
   el("signal").className="signal conflict";
+  el("candleDecision").textContent="CANDLE DATA UNAVAILABLE";
+  el("candleDecision").className="signal conflict";
  }finally{
   busy=false;
  }
 }
 
+/* INVESTMENT AMOUNTS */
 for(let i=1;i<=100;i++){
  const o=document.createElement("option");
  o.value=i;
@@ -552,13 +779,16 @@ for(let i=1;i<=100;i++){
  el("amount").appendChild(o);
 }
 
+/* EVENTS */
 el("coinSelect").addEventListener("change",loadAll);
 el("amount").addEventListener("change",calculateAsset);
 el("buyfee").addEventListener("input",calculateAsset);
 el("sellfee").addEventListener("input",calculateAsset);
 
+/* START */
 loadAll();
 setInterval(loadAll,REFRESH);
+
 </script>
 </body>
 </html>
