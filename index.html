@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -11,24 +12,56 @@ body{margin:0;padding:12px;background:#07111f;color:white;font-family:Arial,sans
 
 header,.card{background:#101e30;border:1px solid #29445d;border-radius:15px;padding:14px;margin-bottom:13px}
 
-/* NEW COMPACT HEADER DESIGN */
+/* FOUR LINE PREMIUM HEADER */
 header{
  text-align:center;
- padding:8px 12px;
+ padding:12px 8px;
  margin-bottom:13px;
- border:1px solid #7663a8;
- border-radius:12px;
+ border:1px solid #b58bca;
+ border-radius:14px;
  background:linear-gradient(120deg,#17213e,#30234c,#12443f);
- box-shadow:0 4px 14px rgba(0,0,0,.25);
+ box-shadow:0 4px 18px rgba(0,0,0,.3);
 }
 
 header h1{
  font-size:21px;
  color:#ffd778;
- margin:3px 0 7px;
+ margin:5px 0 9px;
  font-weight:900;
  letter-spacing:.5px;
- text-shadow:0 2px 8px rgba(255,215,120,.25);
+ text-shadow:0 2px 8px rgba(255,215,120,.3);
+}
+
+.pakistan-flag{
+ font-size:32px;
+ line-height:1.2;
+ margin:0 0 5px;
+}
+
+.admin{
+ display:block;
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:1px;
+ margin:8px 0;
+ direction:ltr;
+ background-color:#ffe1ed;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23d62968' stroke='%238b174c' stroke-width='1'%3E%3Cellipse cx='32' cy='17' rx='8' ry='15'/%3E%3Cellipse cx='32' cy='47' rx='8' ry='15'/%3E%3Cellipse cx='17' cy='32' rx='15' ry='8'/%3E%3Cellipse cx='47' cy='32' rx='15' ry='8'/%3E%3Cellipse cx='21' cy='21' rx='8' ry='13' transform='rotate(-45 21 21)'/%3E%3Cellipse cx='43' cy='21' rx='8' ry='13' transform='rotate(45 43 21)'/%3E%3Cellipse cx='21' cy='43' rx='8' ry='13' transform='rotate(45 21 43)'/%3E%3Cellipse cx='43' cy='43' rx='8' ry='13' transform='rotate(-45 43 43)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ffd778' stroke='%23a65a24' stroke-width='2'/%3E%3C/svg%3E");
+ background-size:48px 48px;
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ -webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 1px 3px rgba(255,100,160,.3));
+}
+
+.tagline{
+ color:#72f0c1;
+ font-size:13px;
+ font-weight:900;
+ letter-spacing:2px;
+ margin-top:5px;
+ text-shadow:0 1px 7px rgba(114,240,193,.25);
 }
 
 h2{font-size:17px;color:#39e6b0;margin:4px 0 13px}
@@ -36,20 +69,6 @@ h3{font-size:14px;color:#39e6b0}
 
 label{display:block;font-size:12px;color:#a8bdcf;margin-top:8px}
 .sub,.small,.note{font-size:11px;color:#a8bdcf;line-height:1.8}
-
-.admin{
- color:#80e8ff;
- font-size:15px;
- font-weight:900;
- margin-top:4px;
- text-shadow:0 1px 7px rgba(128,232,255,.25);
-}
-
-.pakistan-flag{
- font-size:25px;
- line-height:1;
- margin-top:7px;
-}
 
 select,input{width:100%;padding:12px;background:#17324b;color:#39e6b0;border:1px solid #39e6b0;border-radius:8px;margin:7px 0;font-size:14px}
 button{width:100%;padding:13px;background:#13c995;color:#041b16;border:0;border-radius:9px;font-weight:bold;margin-top:8px}
@@ -95,7 +114,6 @@ th{color:#39e6b0;background:#172b40}
 .price-change{font-size:16px!important}
 .priority-note{color:#ffd166;font-size:11px;line-height:1.8}
 
-/* SELECTED COIN LABEL IN EVERY SECTION */
 .section-coin{
  display:flex;
  justify-content:space-between;
@@ -107,10 +125,7 @@ th{color:#39e6b0;background:#172b40}
  padding:10px 12px;
  margin:0 0 12px;
 }
-.section-coin span{
- color:#a8bdcf;
- font-size:11px;
-}
+.section-coin span{color:#a8bdcf;font-size:11px}
 .section-coin strong{
  color:#39e6b0;
  font-size:15px;
@@ -124,9 +139,10 @@ th{color:#39e6b0;background:#172b40}
 <body>
 
 <header>
-<h1>JANJUA STRONG SIGNAL PRO</h1>
-<div class="admin">وقار علی</div>
-<div class="pakistan-flag">🇵🇰</div>
+ <div class="pakistan-flag">🇵🇰</div>
+ <h1>JANJUA STRONG SIGNAL PRO</h1>
+ <div class="admin">WAQAR ALI JANJUA</div>
+ <div class="tagline">PROUD TO BE PAKISTANI</div>
 </header>
 
 <!-- COIN SELECTION -->
@@ -145,13 +161,11 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 
 <!-- CANDLESTICK + LIVE MARKET ANALYSIS -->
 <div class="card">
-
 <h2>LIVE CANDLESTICK ANALYSIS</h2>
 <div class="section-coin">
 <span>SELECTED COIN</span>
 <strong class="selectedPair">BTC / USDT</strong>
 </div>
-
 <div class="small">9 CANDLES | PATTERN RECOGNITION | PRICE TREND LINE</div>
 
 <label>SELECT CANDLE TIMEFRAME</label>
@@ -174,45 +188,18 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <span><i class="trend-line-key"></i>PRICE TREND LINE</span>
 </div>
 
-<!-- CURRENT LIVE CANDLE READING -->
 <div class="live-candle-box">
 <div class="live-candle-title">LIVE CURRENT CANDLE — موجودہ کینڈل کی ریڈنگ</div>
-
 <div class="live-reading">
-<div class="box">
-<small>LIVE CURRENT PRICE</small>
-<strong class="yellow" id="liveCandlePrice">--</strong>
+<div class="box"><small>LIVE CURRENT PRICE</small><strong class="yellow" id="liveCandlePrice">--</strong></div>
+<div class="box"><small>OPEN کے مقابلے میں فرق</small><strong id="liveCandleDiff">--</strong></div>
+<div class="box"><small>PRICE CHANGE %</small><strong class="price-change" id="liveCandlePercent">--</strong></div>
+<div class="box"><small>CANDLE STATUS</small><strong id="liveCandleStatus">--</strong></div>
+<div class="box"><small>CANDLE OPEN TIME (PKT)</small><strong id="liveCandleOpenTime">--</strong></div>
+<div class="box"><small>CANDLE CLOSE TIME (PKT)</small><strong id="liveCandleCloseTime">--</strong></div>
+<div class="box"><small>PAKISTAN CURRENT TIME</small><strong id="livePakistanTime">--</strong></div>
+<div class="box"><small>CANDLE REMAINING TIME</small><strong class="yellow" id="liveCandleRemaining">--</strong></div>
 </div>
-<div class="box">
-<small>OPEN کے مقابلے میں فرق</small>
-<strong id="liveCandleDiff">--</strong>
-</div>
-<div class="box">
-<small>PRICE CHANGE %</small>
-<strong class="price-change" id="liveCandlePercent">--</strong>
-</div>
-<div class="box">
-<small>CANDLE STATUS</small>
-<strong id="liveCandleStatus">--</strong>
-</div>
-<div class="box">
-<small>CANDLE OPEN TIME (PKT)</small>
-<strong id="liveCandleOpenTime">--</strong>
-</div>
-<div class="box">
-<small>CANDLE CLOSE TIME (PKT)</small>
-<strong id="liveCandleCloseTime">--</strong>
-</div>
-<div class="box">
-<small>PAKISTAN CURRENT TIME</small>
-<strong id="livePakistanTime">--</strong>
-</div>
-<div class="box">
-<small>CANDLE REMAINING TIME</small>
-<strong class="yellow" id="liveCandleRemaining">--</strong>
-</div>
-</div>
-
 <div class="note">
 قیمت کا فرق موجودہ قیمت اور اس کینڈل کے Open کے درمیان ہے۔ سبز کا مطلب Open سے اوپر اور سرخ کا مطلب Open سے نیچے ہے۔ قیمت Binance سے آتی ہے جبکہ وقت پاکستان کے مقامی وقت میں دکھایا جاتا ہے۔
 </div>
@@ -220,7 +207,6 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 
 <div class="section-divider"></div>
 
-<!-- LIVE MARKET ANALYSIS -->
 <h2>LIVE MARKET ANALYSIS</h2>
 <div class="section-coin">
 <span>SELECTED COIN</span>
@@ -228,19 +214,10 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 </div>
 
 <div class="grid">
-<div class="box">
-<small>BUYERS</small>
-<strong class="green" id="buy">--</strong>
+<div class="box"><small>BUYERS</small><strong class="green" id="buy">--</strong></div>
+<div class="box"><small>SELLERS</small><strong class="red" id="sell">--</strong></div>
 </div>
-<div class="box">
-<small>SELLERS</small>
-<strong class="red" id="sell">--</strong>
-</div>
-</div>
-
-<div class="bar">
-<div class="buybar" id="bar"></div>
-</div>
+<div class="bar"><div class="buybar" id="bar"></div></div>
 
 <div class="footprint-box">
 <h3>LIVE BUY / SELL FOOTPRINT GRAPH</h3>
@@ -256,22 +233,10 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 
 <h3>MARKET LIQUIDITY</h3>
 <div class="grid">
-<div class="box">
-<small>BID LIQUIDITY</small>
-<strong class="green" id="bidLiq">--</strong>
-</div>
-<div class="box">
-<small>ASK LIQUIDITY</small>
-<strong class="red" id="askLiq">--</strong>
-</div>
-<div class="box">
-<small>BUY / SELL RATIO</small>
-<strong id="ratio">--</strong>
-</div>
-<div class="box">
-<small>VOLUME STRENGTH</small>
-<strong id="volume">--</strong>
-</div>
+<div class="box"><small>BID LIQUIDITY</small><strong class="green" id="bidLiq">--</strong></div>
+<div class="box"><small>ASK LIQUIDITY</small><strong class="red" id="askLiq">--</strong></div>
+<div class="box"><small>BUY / SELL RATIO</small><strong id="ratio">--</strong></div>
+<div class="box"><small>VOLUME STRENGTH</small><strong id="volume">--</strong></div>
 </div>
 
 <div class="result">
@@ -279,21 +244,13 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <strong id="trend">ANALYZING...</strong>
 <div class="small" id="trendDetail">Waiting for data...</div>
 </div>
-
 <div class="grid">
-<div class="box">
-<small>EMA 9</small>
-<strong id="ema9">--</strong>
-</div>
-<div class="box">
-<small>EMA 21</small>
-<strong id="ema21">--</strong>
-</div>
+<div class="box"><small>EMA 9</small><strong id="ema9">--</strong></div>
+<div class="box"><small>EMA 21</small><strong id="ema21">--</strong></div>
 </div>
 
 <div class="section-divider"></div>
 
-<!-- CANDLE PATTERN DETAILS -->
 <div class="result">
 <small>LAST 9 CANDLE PATTERN SEQUENCE</small>
 <strong id="candleSequence">Waiting for data...</strong>
@@ -305,7 +262,6 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <span>SELECTED COIN</span>
 <strong class="selectedPair">BTC / USDT</strong>
 </div>
-
 <div class="pattern-list" id="patternList">
 <div class="pattern-item">Loading candle patterns...</div>
 </div>
@@ -316,31 +272,23 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <div class="box"><small>CANDLE DIRECTION</small><strong id="candlePower">--</strong></div>
 <div class="box"><small>CANDLE TREND</small><strong id="candleTrend">--</strong></div>
 </div>
-
 <div class="grid">
 <div class="box"><small>LAST OPEN</small><strong id="candleOpen">--</strong></div>
 <div class="box"><small>LAST CLOSE</small><strong id="candleClose">--</strong></div>
 <div class="box"><small>LAST HIGH</small><strong id="candleHigh">--</strong></div>
 <div class="box"><small>LAST LOW</small><strong id="candleLow">--</strong></div>
 </div>
-
 <div class="signal wait" id="candleDecision">WAITING...</div>
-
 <div class="note">
 سبز کینڈل کا مطلب Close، Open سے اوپر ہے۔ سرخ کا مطلب Close، Open سے نیچے ہے۔ نیلی لائن کینڈلوں کی Close قیمتوں کو ملاتی ہے۔ آخری کینڈل LIVE ہوسکتی ہے اور بند ہونے تک اس کا پیٹرن تبدیل ہوسکتا ہے۔ یہ تکنیکی اندازہ ہے، یقینی سگنل نہیں۔
 </div>
-
 </div>
 
 <!-- TODAY DAILY MARKET -->
 <div class="card">
 <h2>TODAY DAILY MARKET</h2>
-<div class="section-coin">
-<span>SELECTED COIN</span>
-<strong class="selectedPair">BTC / USDT</strong>
-</div>
+<div class="section-coin"><span>SELECTED COIN</span><strong class="selectedPair">BTC / USDT</strong></div>
 <div class="small">BINANCE UTC DAILY SESSION | LIVE HIGH / LOW</div>
-
 <div class="grid">
 <div class="box"><small>DAY OPEN</small><strong id="dayOpen">--</strong></div>
 <div class="box"><small>DAY HIGH</small><strong class="green" id="dayHigh">--</strong></div>
@@ -349,7 +297,6 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <div class="box"><small>50% MIDPOINT</small><strong class="yellow" id="dayMid">--</strong></div>
 <div class="box"><small>PRICE POSITION</small><strong id="dayPosition">--</strong></div>
 </div>
-
 <div class="result">
 <small>آج Open سے موجودہ قیمت تک تبدیلی</small>
 <strong id="dayChange">--</strong>
@@ -359,25 +306,14 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <!-- LAST FIVE DAYS -->
 <div class="card">
 <h2>LAST 5 COMPLETED DAYS</h2>
-<div class="section-coin">
-<span>SELECTED COIN</span>
-<strong class="selectedPair">BTC / USDT</strong>
-</div>
+<div class="section-coin"><span>SELECTED COIN</span><strong class="selectedPair">BTC / USDT</strong></div>
 <div class="small">ہر دن کا آغاز، بلند ترین قیمت، کم ترین قیمت اور اختتامی قیمت</div>
-
 <div class="tablewrap">
 <table>
-<thead>
-<tr>
-<th>DATE</th><th>OPEN</th><th>HIGH</th><th>LOW</th><th>CLOSE</th><th>CHANGE %</th>
-</tr>
-</thead>
-<tbody id="historyBody">
-<tr><td colspan="6">Loading...</td></tr>
-</tbody>
+<thead><tr><th>DATE</th><th>OPEN</th><th>HIGH</th><th>LOW</th><th>CLOSE</th><th>CHANGE %</th></tr></thead>
+<tbody id="historyBody"><tr><td colspan="6">Loading...</td></tr></tbody>
 </table>
 </div>
-
 <div class="grid">
 <div class="box"><small>5 DAYS HIGHEST</small><strong id="weekHigh">--</strong></div>
 <div class="box"><small>5 DAYS LOWEST</small><strong id="weekLow">--</strong></div>
@@ -389,26 +325,14 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <!-- ENTRY / STOP LOSS / TAKE PROFIT -->
 <div class="card">
 <h2>ENTRY / STOP LOSS / TAKE PROFIT</h2>
-<div class="section-coin">
-<span>SELECTED COIN</span>
-<strong class="selectedPair">BTC / USDT</strong>
-</div>
+<div class="section-coin"><span>SELECTED COIN</span><strong class="selectedPair">BTC / USDT</strong></div>
 <div class="small">SPOT BUY PLAN | ATR BASED TECHNICAL LEVELS</div>
-
 <div class="grid">
 <div class="box"><small>ENTRY POINT</small><strong class="blue" id="entry">--</strong></div>
 <div class="box"><small>STOP LOSS</small><strong class="red" id="stop">--</strong></div>
-<div class="box" style="grid-column:span 2">
-<small>TAKE PROFIT / SELL TARGET</small>
-<strong class="green" id="target">--</strong>
+<div class="box" style="grid-column:span 2"><small>TAKE PROFIT / SELL TARGET</small><strong class="green" id="target">--</strong></div>
 </div>
-</div>
-
-<div class="result">
-<small>RISK / REWARD RATIO</small>
-<strong>1 : 1.5</strong>
-</div>
-
+<div class="result"><small>RISK / REWARD RATIO</small><strong>1 : 1.5</strong></div>
 <div class="signal wait" id="signal">WAITING FOR DATA</div>
 <div class="note">یہ تکنیکی اندازے ہیں۔ مارکیٹ میں قیمت بدلنے سے انٹری، اسٹاپ لاس اور ٹارگٹ بھی تبدیل ہوسکتے ہیں۔</div>
 </div>
@@ -416,46 +340,24 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 <!-- PROFIT CALCULATOR -->
 <div class="card">
 <h2>SMART PROFIT CALCULATOR</h2>
-<div class="section-coin">
-<span>SELECTED COIN</span>
-<strong class="selectedPair">BTC / USDT</strong>
-</div>
+<div class="section-coin"><span>SELECTED COIN</span><strong class="selectedPair">BTC / USDT</strong></div>
 <div class="small">SELECTED COIN: <span id="calcCoin">BTC/USDT</span></div>
-
 <label>Investment Amount (USDT)</label>
 <select id="amount"></select>
-
 <div class="grid">
-<div>
-<label>BUY FEE %</label>
-<input id="buyfee" type="number" value="0.1" min="0" step="0.01">
+<div><label>BUY FEE %</label><input id="buyfee" type="number" value="0.1" min="0" step="0.01"></div>
+<div><label>SELL FEE %</label><input id="sellfee" type="number" value="0.1" min="0" step="0.01"></div>
 </div>
-<div>
-<label>SELL FEE %</label>
-<input id="sellfee" type="number" value="0.1" min="0" step="0.01">
-</div>
-</div>
-
-<div class="result">
-<small>INVESTMENT IN PKR (RATE 280)</small>
-<strong id="capital">--</strong>
-</div>
-
-<div class="result">
-<small>BREAK EVEN PRICE</small>
-<strong class="yellow" id="be">--</strong>
-</div>
-
+<div class="result"><small>INVESTMENT IN PKR (RATE 280)</small><strong id="capital">--</strong></div>
+<div class="result"><small>BREAK EVEN PRICE</small><strong class="yellow" id="be">--</strong></div>
 <h3>NET PROFIT TARGETS</h3>
 <div class="result"><small>TP1 — 2% NET PROFIT</small><strong class="green" id="tp1">--</strong></div>
 <div class="result"><small>TP2 — 3% NET PROFIT</small><strong class="green" id="tp2">--</strong></div>
 <div class="result"><small>TP3 — 5% NET PROFIT</small><strong class="green" id="tp3">--</strong></div>
-
 <h3>TECHNICAL TARGET RESULT</h3>
 <div class="result"><small>TAKE PROFIT پر ممکنہ خالص منافع</small><strong id="profit">--</strong></div>
 <div class="result"><small>STOP LOSS پر ممکنہ خالص نقصان</small><strong id="loss">--</strong></div>
 <div class="result"><small>موجودہ قیمت پر ممکنہ نتیجہ</small><strong id="current">--</strong></div>
-
 <div class="note">PKR Rate = 280. دونوں طرف کی فیس شامل ہے۔ اصل ایکسچینج فیس اپنے اکاؤنٹ کے مطابق درج کریں۔</div>
 </div>
 
@@ -463,7 +365,8 @@ TOP COINS: BTC، SOL، ETH، BNB، DOGE، ADA
 JANJUA STRONG SIGNAL PRO<br>
 BINANCE SPOT PUBLIC API<br>
 AUTO REFRESH: 60 SECONDS<br>
-<div class="pakistan-flag">🇵🇰</div>
+<div class="admin">WAQAR ALI JANJUA</div>
+<div class="tagline">PROUD TO BE PAKISTANI</div>
 </div>
 
 <script>
@@ -487,13 +390,10 @@ function pkr(n){
  return "Rs. "+Number(n).toLocaleString("en-PK",{maximumFractionDigits:2});
 }
 
-/* UPDATE SELECTED COIN NAME IN ALL SECTIONS */
 function updateSelectedPairName(){
  const symbol=el("coinSelect").value;
  if(!symbol)return;
-
  const pair=symbol.replace("USDT"," / USDT");
-
  document.querySelectorAll(".selectedPair").forEach(item=>{
   item.textContent=pair;
  });
@@ -505,7 +405,6 @@ async function api(path){
   "https://api1.binance.com",
   "https://data-api.binance.vision"
  ];
-
  for(const host of hosts){
   try{
    const r=await fetch(host+path);
@@ -513,465 +412,239 @@ async function api(path){
    return await r.json();
   }catch(e){}
  }
-
  throw Error("Binance API unavailable");
 }
 
-/* PRIORITY COIN LIST */
 async function loadPairs(){
  const data=await api("/api/v3/exchangeInfo");
-
  allSymbols=data.symbols.filter(s=>
   s.status==="TRADING"&&
   s.quoteAsset==="USDT"&&
   s.isSpotTradingAllowed===true
  );
-
- const priority=[
-  "BTCUSDT",
-  "SOLUSDT",
-  "ETHUSDT",
-  "BNBUSDT",
-  "DOGEUSDT",
-  "ADAUSDT"
- ];
-
+ const priority=["BTCUSDT","SOLUSDT","ETHUSDT","BNBUSDT","DOGEUSDT","ADAUSDT"];
  allSymbols.sort((a,b)=>{
   const ai=priority.indexOf(a.symbol);
   const bi=priority.indexOf(b.symbol);
-
   if(ai!==-1&&bi!==-1)return ai-bi;
   if(ai!==-1)return -1;
   if(bi!==-1)return 1;
-
   return a.baseAsset.localeCompare(b.baseAsset);
  });
-
  const select=el("coinSelect");
  const old=select.value;
-
  select.innerHTML="";
-
  allSymbols.forEach(s=>{
   const o=document.createElement("option");
   o.value=s.symbol;
   o.textContent=s.baseAsset+" / USDT";
   select.appendChild(o);
  });
-
- select.value=allSymbols.some(s=>s.symbol===old)
-  ?old
-  :(allSymbols.some(s=>s.symbol==="BTCUSDT")
-   ?"BTCUSDT":allSymbols[0]?.symbol);
-
- el("coinCount").textContent=
-  allSymbols.length+" ACTIVE USDT SPOT PAIRS";
-
+ select.value=allSymbols.some(s=>s.symbol===old)?old:
+  (allSymbols.some(s=>s.symbol==="BTCUSDT")?"BTCUSDT":allSymbols[0]?.symbol);
+ el("coinCount").textContent=allSymbols.length+" ACTIVE USDT SPOT PAIRS";
  updateSelectedPairName();
 }
 
 function EMA(values,period){
  let result=values[0];
  const k=2/(period+1);
-
- for(let i=1;i<values.length;i++){
-  result=values[i]*k+result*(1-k);
- }
-
+ for(let i=1;i<values.length;i++)result=values[i]*k+result*(1-k);
  return result;
 }
 
 function ATR(candles){
  const trs=[];
-
  for(let i=1;i<candles.length;i++){
-  const h=+candles[i][2];
-  const l=+candles[i][3];
-  const p=+candles[i-1][4];
-
+  const h=+candles[i][2],l=+candles[i][3],p=+candles[i-1][4];
   trs.push(Math.max(h-l,Math.abs(h-p),Math.abs(l-p)));
  }
-
  const a=trs.slice(-14);
  return a.reduce((x,y)=>x+y,0)/(a.length||1);
 }
 
-function dateText(t){
- return new Date(t).toISOString().slice(0,10);
-}
+function dateText(t){return new Date(t).toISOString().slice(0,10)}
 
-/* CANDLE PATTERN RECOGNITION */
 function identifyPattern(k,prev){
  const o=+k[1],h=+k[2],l=+k[3],c=+k[4];
-
  const range=Math.max(h-l,0.0000000001);
  const body=Math.abs(c-o);
  const upper=h-Math.max(o,c);
  const lower=Math.min(o,c)-l;
-
  const bodyRatio=body/range;
  const upperRatio=upper/range;
  const lowerRatio=lower/range;
-
  const bullish=c>o;
  const bearish=c<o;
 
- if(bodyRatio<=0.08)
-  return {
-   name:"DOJI",
-   short:"DOJI",
-   direction:"NEUTRAL",
-   desc:"Open اور Close تقریباً برابر؛ مارکیٹ میں غیر یقینی صورتحال۔"
-  };
+ if(bodyRatio<=0.08)return{name:"DOJI",short:"DOJI",direction:"NEUTRAL",desc:"Open اور Close تقریباً برابر؛ مارکیٹ میں غیر یقینی صورتحال۔"};
 
  if(prev){
   const po=+prev[1],pc=+prev[4];
-
   if(pc<po&&bullish&&o<=pc&&c>=po)
-   return {
-    name:"BULLISH ENGULFING",
-    short:"B.ENGULF",
-    direction:"BULLISH",
-    desc:"سبز کینڈل نے پچھلی سرخ کینڈل کے جسم کو ڈھانپ لیا۔ ممکنہ خریداروں کی طاقت۔"
-   };
-
+   return{name:"BULLISH ENGULFING",short:"B.ENGULF",direction:"BULLISH",desc:"سبز کینڈل نے پچھلی سرخ کینڈل کے جسم کو ڈھانپ لیا۔ ممکنہ خریداروں کی طاقت۔"};
   if(pc>po&&bearish&&o>=pc&&c<=po)
-   return {
-    name:"BEARISH ENGULFING",
-    short:"S.ENGULF",
-    direction:"BEARISH",
-    desc:"سرخ کینڈل نے پچھلی سبز کینڈل کے جسم کو ڈھانپ لیا۔ ممکنہ فروخت کا دباؤ۔"
-   };
+   return{name:"BEARISH ENGULFING",short:"S.ENGULF",direction:"BEARISH",desc:"سرخ کینڈل نے پچھلی سبز کینڈل کے جسم کو ڈھانپ لیا۔ ممکنہ فروخت کا دباؤ۔"};
  }
 
  if(lowerRatio>=0.58&&upperRatio<=0.15&&bodyRatio<=0.35)
-  return {
-   name:"HAMMER",
-   short:"HAMMER",
-   direction:"BULLISH",
-   desc:"لمبی نچلی وِک؛ نیچے کی قیمت سے خریداروں کی واپسی کا امکان۔"
-  };
+  return{name:"HAMMER",short:"HAMMER",direction:"BULLISH",desc:"لمبی نچلی وِک؛ نیچے کی قیمت سے خریداروں کی واپسی کا امکان۔"};
 
  if(upperRatio>=0.58&&lowerRatio<=0.15&&bodyRatio<=0.35)
-  return {
-   name:"SHOOTING STAR",
-   short:"SHOOT STAR",
-   direction:"BEARISH",
-   desc:"لمبی اوپری وِک؛ اوپر کی قیمت سے فروخت کا دباؤ آنے کا امکان۔"
-  };
+  return{name:"SHOOTING STAR",short:"SHOOT STAR",direction:"BEARISH",desc:"لمبی اوپری وِک؛ اوپر کی قیمت سے فروخت کا دباؤ آنے کا امکان۔"};
 
  if(bodyRatio>=0.88&&bullish)
-  return {
-   name:"BULLISH MARUBOZU",
-   short:"B.MARUBOZU",
-   direction:"BULLISH",
-   desc:"بڑی سبز باڈی اور مختصر وِکس؛ مضبوط خریداری کا اشارہ۔"
-  };
+  return{name:"BULLISH MARUBOZU",short:"B.MARUBOZU",direction:"BULLISH",desc:"بڑی سبز باڈی اور مختصر وِکس؛ مضبوط خریداری کا اشارہ۔"};
 
  if(bodyRatio>=0.88&&bearish)
-  return {
-   name:"BEARISH MARUBOZU",
-   short:"S.MARUBOZU",
-   direction:"BEARISH",
-   desc:"بڑی سرخ باڈی اور مختصر وِکس؛ مضبوط فروخت کا اشارہ۔"
-  };
+  return{name:"BEARISH MARUBOZU",short:"S.MARUBOZU",direction:"BEARISH",desc:"بڑی سرخ باڈی اور مختصر وِکس؛ مضبوط فروخت کا اشارہ۔"};
 
  if(bodyRatio<=0.30)
-  return {
-   name:"SPINNING TOP",
-   short:"SPIN TOP",
-   direction:"NEUTRAL",
-   desc:"چھوٹی باڈی اور دونوں طرف وِکس؛ خریداروں اور فروخت کنندگان میں مقابلہ۔"
-  };
+  return{name:"SPINNING TOP",short:"SPIN TOP",direction:"NEUTRAL",desc:"چھوٹی باڈی اور دونوں طرف وِکس؛ خریداروں اور فروخت کنندگان میں مقابلہ۔"};
 
  return bullish?
-  {
-   name:"BULLISH CANDLE",
-   short:"BULLISH",
-   direction:"BULLISH",
-   desc:"قیمت Open سے اوپر بند ہوئی؛ مثبت کینڈل۔"
-  }:
-  {
-   name:"BEARISH CANDLE",
-   short:"BEARISH",
-   direction:"BEARISH",
-   desc:"قیمت Open سے نیچے بند ہوئی؛ منفی کینڈل۔"
-  };
+  {name:"BULLISH CANDLE",short:"BULLISH",direction:"BULLISH",desc:"قیمت Open سے اوپر بند ہوئی؛ مثبت کینڈل۔"}:
+  {name:"BEARISH CANDLE",short:"BEARISH",direction:"BEARISH",desc:"قیمت Open سے نیچے بند ہوئی؛ منفی کینڈل۔"};
 }
 
-/* CANDLE CHART WITH PRICE TREND LINE */
 function drawCandle(candles,timeframe){
  const svg=el("candleChart");
  const data=candles.slice(-9);
-
  if(data.length<5){
   svg.innerHTML='<text x="210" y="120" fill="#ffd166" text-anchor="middle">Not enough candle data</text>';
   return;
  }
-
  const top=55,bottom=218;
  const values=data.flatMap(k=>[+k[2],+k[3]]);
- const high=Math.max(...values);
- const low=Math.min(...values);
+ const high=Math.max(...values),low=Math.min(...values);
  const range=high-low||1;
-
  const y=v=>bottom-(v-low)/range*(bottom-top);
-
- let html=`
- <line x1="8" y1="${top}" x2="412" y2="${top}" stroke="#30445a" stroke-dasharray="3 4"/>
- <line x1="8" y1="${bottom}" x2="412" y2="${bottom}" stroke="#30445a" stroke-dasharray="3 4"/>
- `;
-
- const patterns=[];
- const names=[];
- const trendPoints=[];
+ let html=`<line x1="8" y1="${top}" x2="412" y2="${top}" stroke="#30445a" stroke-dasharray="3 4"/>
+ <line x1="8" y1="${bottom}" x2="412" y2="${bottom}" stroke="#30445a" stroke-dasharray="3 4"/>`;
+ const patterns=[],names=[],trendPoints=[];
 
  data.forEach((k,i)=>{
   const pattern=identifyPattern(k,i>0?data[i-1]:null);
-
   patterns.push(pattern);
   names.push(pattern.name);
-
   const o=+k[1],h=+k[2],l=+k[3],c=+k[4];
-  const up=c>o;
-  const down=c<o;
-
+  const up=c>o,down=c<o;
   const color=up?"#20d99a":down?"#f05b65":"#ffd166";
   const x=24+i*46;
-
   const bodyTop=y(Math.max(o,c));
   const bodyBottom=y(Math.min(o,c));
   const bodyHeight=Math.max(2,bodyBottom-bodyTop);
-
   const live=Number(k[6])>=Date.now();
-
   trendPoints.push({x:x,y:y(c),close:c});
-
   html+=`
    <text x="${x}" y="15" text-anchor="middle" fill="${color}" font-size="8" font-weight="bold">${pattern.short}</text>
    <text x="${x}" y="29" text-anchor="middle" fill="${live?"#ffd166":"#8ca6ba"}" font-size="8">${live?"LIVE":"CLOSED"}</text>
    <line x1="${x}" y1="${y(h)}" x2="${x}" y2="${y(l)}" stroke="${color}" stroke-width="2.5"/>
    <rect x="${x-8}" y="${bodyTop}" width="16" height="${bodyHeight}" fill="${color}" rx="2"/>
-   <text x="${x}" y="237" text-anchor="middle" fill="#a8bdcf" font-size="9">${i+1}</text>
-  `;
+   <text x="${x}" y="237" text-anchor="middle" fill="#a8bdcf" font-size="9">${i+1}</text>`;
  });
 
  for(let i=1;i<trendPoints.length;i++){
-  const a=trendPoints[i-1];
-  const b=trendPoints[i];
-
-  const lineColor=b.close>a.close?"#20d99a":
-   b.close<a.close?"#f05b65":"#ffd166";
-
-  html+=`
-   <line x1="${a.x}" y1="${a.y}"
-    x2="${b.x}" y2="${b.y}"
-    stroke="${lineColor}"
-    stroke-width="3"
-    stroke-linecap="round"/>
-  `;
+  const a=trendPoints[i-1],b=trendPoints[i];
+  const lineColor=b.close>a.close?"#20d99a":b.close<a.close?"#f05b65":"#ffd166";
+  html+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${lineColor}" stroke-width="3" stroke-linecap="round"/>`;
  }
 
  trendPoints.forEach(p=>{
-  html+=`
-   <circle cx="${p.x}" cy="${p.y}" r="3.5"
-    fill="#48c8ff" stroke="#ffffff" stroke-width="1"/>
-  `;
+  html+=`<circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#48c8ff" stroke="#ffffff" stroke-width="1"/>`;
  });
 
  const firstClose=trendPoints[0].close;
  const lastClose=trendPoints[trendPoints.length-1].close;
  const changePct=((lastClose-firstClose)/firstClose)*100;
+ let overallTrend="SIDEWAYS",trendColor="#ffd166";
+ if(lastClose>firstClose){overallTrend="UPWARD ↑";trendColor="#20d99a";}
+ else if(lastClose<firstClose){overallTrend="DOWNWARD ↓";trendColor="#f05b65";}
 
- let overallTrend="SIDEWAYS";
- let trendColor="#ffd166";
-
- if(lastClose>firstClose){
-  overallTrend="UPWARD ↑";
-  trendColor="#20d99a";
- }else if(lastClose<firstClose){
-  overallTrend="DOWNWARD ↓";
-  trendColor="#f05b65";
- }
-
- html+=`
- <text x="210" y="263" text-anchor="middle"
- fill="${trendColor}" font-size="11" font-weight="bold">
- ${timeframe} | ${overallTrend} | ${changePct.toFixed(2)}%
- </text>
- `;
-
+ html+=`<text x="210" y="263" text-anchor="middle" fill="${trendColor}" font-size="11" font-weight="bold">${timeframe} | ${overallTrend} | ${changePct.toFixed(2)}%</text>`;
  svg.innerHTML=html;
 
  const list=el("patternList");
  list.innerHTML="";
-
  patterns.forEach((p,i)=>{
   const item=document.createElement("div");
   item.className="pattern-item";
-
-  const color=p.direction.includes("BULLISH")?"#35e6a0":
-   p.direction.includes("BEARISH")?"#ff737b":"#ffd166";
-
-  item.innerHTML=`
-   <b>CANDLE ${i+1}: ${p.name}</b>
-   <span style="color:${color}">(${p.direction})</span><br>
-   ${p.desc}
-  `;
-
+  const color=p.direction.includes("BULLISH")?"#35e6a0":p.direction.includes("BEARISH")?"#ff737b":"#ffd166";
+  item.innerHTML=`<b>CANDLE ${i+1}: ${p.name}</b> <span style="color:${color}">(${p.direction})</span><br>${p.desc}`;
   list.appendChild(item);
  });
 
  const last=data[data.length-1];
  const latest=patterns[patterns.length-1];
  const lastLive=Number(last[6])>=Date.now();
-
- const color=overallTrend==="UPWARD ↑"?"#20d99a":
-  overallTrend==="DOWNWARD ↓"?"#f05b65":"#ffd166";
-
- let decision="WAIT - NO CLEAR DIRECTION";
- let cls="wait";
-
+ const color=overallTrend==="UPWARD ↑"?"#20d99a":overallTrend==="DOWNWARD ↓"?"#f05b65":"#ffd166";
+ let decision="WAIT - NO CLEAR DIRECTION",cls="wait";
  let desc="";
+ if(overallTrend==="UPWARD ↑")desc="آخری 9 کینڈلز کی مجموعی Close قیمت اوپر گئی ہے۔ تبدیلی: "+changePct.toFixed(2)+"%";
+ else if(overallTrend==="DOWNWARD ↓")desc="آخری 9 کینڈلز کی مجموعی Close قیمت نیچے گئی ہے۔ تبدیلی: "+changePct.toFixed(2)+"%";
+ else desc="آخری 9 کینڈلز میں مجموعی قیمت تقریباً ایک جیسی رہی ہے۔";
 
- if(overallTrend==="UPWARD ↑"){
-  desc="آخری 9 کینڈلز کی مجموعی Close قیمت اوپر گئی ہے۔ تبدیلی: "+changePct.toFixed(2)+"%";
- }else if(overallTrend==="DOWNWARD ↓"){
-  desc="آخری 9 کینڈلز کی مجموعی Close قیمت نیچے گئی ہے۔ تبدیلی: "+changePct.toFixed(2)+"%";
- }else{
-  desc="آخری 9 کینڈلز میں مجموعی قیمت تقریباً ایک جیسی رہی ہے۔";
- }
-
- if(overallTrend==="UPWARD ↑"&&latest.direction==="BULLISH"){
-  decision="UPWARD TREND - BUYERS STRONG";
-  cls="buy";
- }else if(overallTrend==="DOWNWARD ↓"&&latest.direction==="BEARISH"){
-  decision="DOWNWARD TREND - SELLERS STRONG";
-  cls="sell";
- }else if(latest.direction==="NEUTRAL"){
-  decision="WAIT - NEUTRAL CANDLE";
-  cls="wait";
- }else{
-  decision="MIXED SIGNAL - WAIT FOR CONFIRMATION";
-  cls="conflict";
- }
+ if(overallTrend==="UPWARD ↑"&&latest.direction==="BULLISH"){decision="UPWARD TREND - BUYERS STRONG";cls="buy";}
+ else if(overallTrend==="DOWNWARD ↓"&&latest.direction==="BEARISH"){decision="DOWNWARD TREND - SELLERS STRONG";cls="sell";}
+ else if(latest.direction==="NEUTRAL"){decision="WAIT - NEUTRAL CANDLE";cls="wait";}
+ else{decision="MIXED SIGNAL - WAIT FOR CONFIRMATION";cls="conflict";}
 
  el("candleTF").textContent=timeframe;
  el("candleType").textContent=latest.name+(lastLive?" (LIVE)":"");
  el("candleType").style.color=color;
-
  el("candlePower").textContent=latest.direction;
  el("candlePower").style.color=color;
-
  el("candleTrend").textContent=overallTrend;
  el("candleTrend").style.color=color;
-
  el("candleDecision").textContent=decision;
  el("candleDecision").className="signal "+cls;
-
  el("candleDescription").textContent=desc;
  el("candleSequence").textContent=names.join(" → ");
-
  el("candleOpen").textContent=fmt(+last[1]);
  el("candleClose").textContent=fmt(+last[4]);
  el("candleHigh").textContent=fmt(+last[2]);
  el("candleLow").textContent=fmt(+last[3]);
 }
 
-/* LIVE CURRENT CANDLE READING */
 function updateLiveCandleInfo(candles,price,timeframe){
  if(!candles||!candles.length)return;
-
  const k=candles[candles.length-1];
-
- liveCandleData={
-  openTime:+k[0],
-  closeTime:+k[6],
-  open:+k[1],
-  price:price,
-  timeframe:timeframe
- };
-
+ liveCandleData={openTime:+k[0],closeTime:+k[6],open:+k[1],price:price,timeframe:timeframe};
  updateLiveClock();
 }
 
 function timePK(timestamp){
  return new Date(timestamp).toLocaleString("en-PK",{
-  timeZone:"Asia/Karachi",
-  hour:"2-digit",
-  minute:"2-digit",
-  second:"2-digit",
-  day:"2-digit",
-  month:"short",
-  year:"numeric",
-  hour12:true
+  timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",second:"2-digit",
+  day:"2-digit",month:"short",year:"numeric",hour12:true
  });
 }
 
 function updateLiveClock(){
  if(!liveCandleData)return;
-
- const d=liveCandleData;
- const now=Date.now();
-
- const diff=d.price-d.open;
- const pct=d.open?(diff/d.open)*100:0;
-
+ const d=liveCandleData,now=Date.now();
+ const diff=d.price-d.open,pct=d.open?(diff/d.open)*100:0;
  el("liveCandlePrice").textContent=fmt(d.price);
-
- el("liveCandleDiff").textContent=
-  (diff>0?"+":"")+fmt(diff);
-
- el("liveCandleDiff").className=
-  diff>0?"green":diff<0?"red":"yellow";
-
- el("liveCandlePercent").textContent=
-  (pct>0?"+":"")+pct.toFixed(3)+"%";
-
- el("liveCandlePercent").className=
-  "price-change "+(pct>0?"green":pct<0?"red":"yellow");
-
+ el("liveCandleDiff").textContent=(diff>0?"+":"")+fmt(diff);
+ el("liveCandleDiff").className=diff>0?"green":diff<0?"red":"yellow";
+ el("liveCandlePercent").textContent=(pct>0?"+":"")+pct.toFixed(3)+"%";
+ el("liveCandlePercent").className="price-change "+(pct>0?"green":pct<0?"red":"yellow");
  el("liveCandleOpenTime").textContent=timePK(d.openTime);
  el("liveCandleCloseTime").textContent=timePK(d.closeTime);
-
- el("livePakistanTime").textContent=
-  new Date().toLocaleTimeString("en-PK",{
-   timeZone:"Asia/Karachi",
-   hour:"2-digit",
-   minute:"2-digit",
-   second:"2-digit",
-   hour12:true
-  });
-
+ el("livePakistanTime").textContent=new Date().toLocaleTimeString("en-PK",{
+  timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true
+ });
  const remaining=Math.max(0,d.closeTime-now);
  const seconds=Math.floor(remaining/1000);
-
- const hh=Math.floor(seconds/3600);
- const mm=Math.floor((seconds%3600)/60);
- const ss=seconds%60;
-
- el("liveCandleRemaining").textContent=
-  String(hh).padStart(2,"0")+":"+
-  String(mm).padStart(2,"0")+":"+
-  String(ss).padStart(2,"0");
-
- if(now<=d.closeTime){
-  el("liveCandleStatus").textContent="LIVE ●";
-  el("liveCandleStatus").className="green";
- }else{
-  el("liveCandleStatus").textContent="CANDLE CLOSED";
-  el("liveCandleStatus").className="red";
- }
+ const hh=Math.floor(seconds/3600),mm=Math.floor((seconds%3600)/60),ss=seconds%60;
+ el("liveCandleRemaining").textContent=String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+":"+String(ss).padStart(2,"0");
+ if(now<=d.closeTime){el("liveCandleStatus").textContent="LIVE ●";el("liveCandleStatus").className="green";}
+ else{el("liveCandleStatus").textContent="CANDLE CLOSED";el("liveCandleStatus").className="red";}
 }
 
-/* FOOTPRINT GRAPH */
 function drawFootprint(buyPct,sellPct,buy,sell){
- const svg=el("footprintChart");
- const bx=10,by=17,width=320;
-
- const buyWidth=width*buyPct/100;
- const sellWidth=width-buyWidth;
-
+ const svg=el("footprintChart"),bx=10,by=17,width=320;
+ const buyWidth=width*buyPct/100,sellWidth=width-buyWidth;
  svg.innerHTML=`
  <rect x="${bx}" y="${by}" width="${width}" height="30" rx="6" fill="#e64c5b"/>
  <rect x="${bx}" y="${by}" width="${buyWidth}" height="30" rx="6" fill="#13c995"/>
@@ -982,168 +655,99 @@ function drawFootprint(buyPct,sellPct,buy,sell){
  <rect x="105" y="61" width="${220*buyPct/100}" height="10" rx="4" fill="#13c995"/>
  <text x="10" y="94" fill="#ff737b" font-size="10">SELL VOLUME</text>
  <rect x="105" y="85" width="220" height="10" rx="4" fill="#48232d"/>
- <rect x="105" y="85" width="${220*sellPct/100}" height="10" rx="4" fill="#e64c5b"/>
- `;
-
+ <rect x="105" y="85" width="${220*sellPct/100}" height="10" rx="4" fill="#e64c5b"/>`;
  el("footBuyLabel").textContent="BUY "+buyPct.toFixed(1)+"%";
  el("footSellLabel").textContent="SELL "+sellPct.toFixed(1)+"%";
-
- el("footprintDetail").textContent=
-  "Buy: "+fmt(buy)+" USDT | Sell: "+fmt(sell)+" USDT | Recent 1000 trades";
+ el("footprintDetail").textContent="Buy: "+fmt(buy)+" USDT | Sell: "+fmt(sell)+" USDT | Recent 1000 trades";
 }
 
-/* DAILY HISTORY */
 function showHistory(daily){
  const now=Date.now();
-
  const completed=daily.filter(k=>Number(k[6])<now);
  const lastFive=completed.slice(-5);
-
- const today=daily.find(k=>
-  Number(k[0])<=now&&Number(k[6])>=now
- );
-
+ const today=daily.find(k=>Number(k[0])<=now&&Number(k[6])>=now);
  const body=el("historyBody");
  body.innerHTML="";
-
  if(!lastFive.length){
   body.innerHTML='<tr><td colspan="6">History unavailable</td></tr>';
  }else{
   lastFive.forEach(k=>{
-   const o=+k[1],h=+k[2],l=+k[3],c=+k[4];
-   const change=(c/o-1)*100;
-
+   const o=+k[1],h=+k[2],l=+k[3],c=+k[4],change=(c/o-1)*100;
    const tr=document.createElement("tr");
-
    [dateText(+k[0]),fmt(o),fmt(h),fmt(l),fmt(c)].forEach(v=>{
-    const td=document.createElement("td");
-    td.textContent=v;
-    tr.appendChild(td);
+    const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
    });
-
    const td=document.createElement("td");
    td.className=change>=0?"green":"red";
    td.textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
-
-   tr.appendChild(td);
-   body.appendChild(tr);
+   tr.appendChild(td);body.appendChild(tr);
   });
-
-  const highs=lastFive.map(k=>+k[2]);
-  const lows=lastFive.map(k=>+k[3]);
-
+  const highs=lastFive.map(k=>+k[2]),lows=lastFive.map(k=>+k[3]);
   const change=(+lastFive[4][4]/+lastFive[0][1]-1)*100;
-
   el("weekHigh").textContent=fmt(Math.max(...highs));
   el("weekLow").textContent=fmt(Math.min(...lows));
-
-  el("weekChange").textContent=
-   (change>=0?"+":"")+change.toFixed(2)+"%";
-
+  el("weekChange").textContent=(change>=0?"+":"")+change.toFixed(2)+"%";
   el("weekChange").className=change>=0?"green":"red";
-
-  el("weekTrend").textContent=
-   change>0?"UPWARD ↑":change<0?"DOWNWARD ↓":"SIDEWAYS";
-
+  el("weekTrend").textContent=change>0?"UPWARD ↑":change<0?"DOWNWARD ↓":"SIDEWAYS";
   el("weekTrend").className=change>=0?"green":"red";
  }
-
  if(today){
   const o=+today[1],h=+today[2],l=+today[3],c=+today[4];
-
-  const mid=(h+l)/2;
-  const pct=(c/o-1)*100;
-
+  const mid=(h+l)/2,pct=(c/o-1)*100;
   el("dayOpen").textContent=fmt(o);
   el("dayHigh").textContent=fmt(h);
   el("dayLow").textContent=fmt(l);
   el("dayClose").textContent=fmt(c);
   el("dayMid").textContent=fmt(mid);
-
-  el("dayChange").textContent=
-   (pct>=0?"+":"")+pct.toFixed(2)+"%";
-
+  el("dayChange").textContent=(pct>=0?"+":"")+pct.toFixed(2)+"%";
   el("dayChange").className=pct>=0?"green":"red";
-
-  el("dayPosition").textContent=
-   c>mid?"ABOVE 50% ↑":c<mid?"BELOW 50% ↓":"AT 50%";
-
-  el("dayPosition").className=
-   c>mid?"green":c<mid?"red":"yellow";
+  el("dayPosition").textContent=c>mid?"ABOVE 50% ↑":c<mid?"BELOW 50% ↓":"AT 50%";
+  el("dayPosition").className=c>mid?"green":c<mid?"red":"yellow";
  }
 }
 
-/* PROFIT CALCULATOR */
 function netAt(capital,entry,exit,bf,sf){
  const buyFee=capital*bf;
  const gross=capital*exit/entry;
  const sellFee=gross*sf;
-
  return gross-sellFee-capital-buyFee;
 }
 
-function targetPrice(entry,r,bf,sf){
- return entry*(1+bf+r)/(1-sf);
-}
+function targetPrice(entry,r,bf,sf){return entry*(1+bf+r)/(1-sf)}
 
 function calculateAsset(){
  const d=currentData;
  if(!d)return;
-
  const capital=+el("amount").value;
  const bf=+el("buyfee").value/100;
  const sf=+el("sellfee").value/100;
-
- if(!Number.isFinite(capital)||capital<=0||
-  !Number.isFinite(bf)||!Number.isFinite(sf)||
-  bf<0||sf<0||bf>=1||sf>=1)return;
-
+ if(!Number.isFinite(capital)||capital<=0||!Number.isFinite(bf)||!Number.isFinite(sf)||bf<0||sf<0||bf>=1||sf>=1)return;
  const be=targetPrice(d.entry,0,bf,sf);
-
  el("capital").textContent=pkr(capital*PKR_RATE);
  el("be").textContent=fmt(be)+" USDT";
-
  [0.02,0.03,0.05].forEach((r,i)=>{
   const target=targetPrice(d.entry,r,bf,sf);
   const profit=netAt(capital,d.entry,target,bf,sf);
-
-  el(["tp1","tp2","tp3"][i]).textContent=
-   fmt(target)+" USDT | +"+fmt(profit)+" USDT | "+pkr(profit*PKR_RATE);
+  el(["tp1","tp2","tp3"][i]).textContent=fmt(target)+" USDT | +"+fmt(profit)+" USDT | "+pkr(profit*PKR_RATE);
  });
-
  const profit=netAt(capital,d.entry,d.target,bf,sf);
  const loss=netAt(capital,d.entry,d.stop,bf,sf);
  const current=netAt(capital,d.entry,d.price,bf,sf);
-
  el("profit").textContent=(profit>=0?"+":"")+pkr(profit*PKR_RATE);
  el("profit").className=profit>=0?"green":"red";
-
  el("loss").textContent=(loss>=0?"+":"")+pkr(loss*PKR_RATE);
  el("loss").className=loss>=0?"green":"red";
-
  el("current").textContent=(current>=0?"+":"")+pkr(current*PKR_RATE);
  el("current").className=current>=0?"green":"red";
 }
 
-/* UPDATE MARKET */
 async function updateSelectedCoin(){
  const symbol=el("coinSelect").value;
-
  updateSelectedPairName();
-
  const selected=allSymbols.find(s=>s.symbol===symbol);
  if(!selected)throw Error("Pair not found");
-
  const timeframe=el("candleTimeframe").value;
-
- const [
-  ticker,
-  trades,
-  candles,
-  daily,
-  depth,
-  chartCandles
- ]=await Promise.all([
+ const [ticker,trades,candles,daily,depth,chartCandles]=await Promise.all([
   api("/api/v3/ticker/price?symbol="+symbol),
   api("/api/v3/aggTrades?symbol="+symbol+"&limit=1000"),
   api("/api/v3/klines?symbol="+symbol+"&interval=15m&limit=50"),
@@ -1151,201 +755,107 @@ async function updateSelectedCoin(){
   api("/api/v3/depth?symbol="+symbol+"&limit=100"),
   api("/api/v3/klines?symbol="+symbol+"&interval="+timeframe+"&limit=10")
  ]);
-
  const price=+ticker.price;
-
- /* LIVE BUY / SELL PRESSURE */
  let buy=0,sell=0;
-
  trades.forEach(t=>{
   const value=+t.p*+t.q;
-
-  if(t.m)sell+=value;
-  else buy+=value;
+  if(t.m)sell+=value;else buy+=value;
  });
-
  const total=buy+sell;
-
  const buyPct=total?buy/total*100:50;
  const sellPct=100-buyPct;
-
  el("buy").textContent=buyPct.toFixed(1)+"%";
  el("sell").textContent=sellPct.toFixed(1)+"%";
-
  el("bar").style.width=buyPct+"%";
-
  drawFootprint(buyPct,sellPct,buy,sell);
 
- /* ORDER BOOK LIQUIDITY */
  const bid=depth.bids.reduce((s,x)=>s+(+x[0]*+x[1]),0);
  const ask=depth.asks.reduce((s,x)=>s+(+x[0]*+x[1]),0);
-
  el("bidLiq").textContent=fmt(bid)+" USDT";
  el("askLiq").textContent=fmt(ask)+" USDT";
-
  el("ratio").textContent=total?fmt(sell?buy/sell:buy):"--";
 
- /* CANDLE CHART */
  drawCandle(chartCandles,timeframe);
-
- /* LIVE CURRENT CANDLE DETAILS */
  updateLiveCandleInfo(chartCandles,price,timeframe);
-
- /* DAILY HISTORY */
  showHistory(daily);
 
- /* MAIN 15 MINUTE EMA / ATR ANALYSIS */
  const closed=candles.slice(0,-1);
  const closes=closed.map(k=>+k[4]);
-
  if(closes.length<22)throw Error("Insufficient data");
-
  const fast=EMA(closes.slice(-20),9);
  const slow=EMA(closes,21);
  const atr=ATR(closed);
-
  const last=closed[closed.length-1];
  const previous=closed.slice(-6,-1);
-
  const lastVol=+last[7];
-
- const avgVol=previous.reduce((s,k)=>s+(+k[7]),0)/
-  (previous.length||1);
-
+ const avgVol=previous.reduce((s,k)=>s+(+k[7]),0)/(previous.length||1);
  const volumeRatio=avgVol?lastVol/avgVol:1;
  const volumeStrong=volumeRatio>=1.1;
+ const emaUp=fast>slow,emaDown=fast<slow;
+ const candleUp=+last[4]>+last[1],candleDown=+last[4]<+last[1];
+ const pressureUp=buyPct>=55,pressureDown=sellPct>=55;
 
- const emaUp=fast>slow;
- const emaDown=fast<slow;
-
- const candleUp=+last[4]>+last[1];
- const candleDown=+last[4]<+last[1];
-
- const pressureUp=buyPct>=55;
- const pressureDown=sellPct>=55;
-
- let trend="SIDEWAYS";
- let detail="واضح رجحان موجود نہیں";
- let trendClass="yellow";
-
- if(pressureUp&&emaUp&&candleUp){
-  trend="BULLISH ↑";
-  detail="خریدار اور EMA اوپر کی سمت ہیں";
-  trendClass="green";
- }else if(pressureDown&&emaDown&&candleDown){
-  trend="BEARISH ↓";
-  detail="فروخت کا دباؤ اور EMA نیچے کی سمت ہیں";
-  trendClass="red";
- }else if((pressureUp&&emaDown)||(pressureDown&&emaUp)){
-  trend="MIXED / CONFLICT";
-  detail="خریداروں اور ٹیکنیکل اشاروں میں اختلاف";
-  trendClass="yellow";
- }else if(pressureUp||emaUp){
-  trend="POSSIBLE UP ↑";
-  detail="کچھ مثبت اشارے موجود ہیں";
-  trendClass="green";
- }else if(pressureDown||emaDown){
-  trend="POSSIBLE DOWN ↓";
-  detail="کچھ منفی اشارے موجود ہیں";
-  trendClass="red";
- }
+ let trend="SIDEWAYS",detail="واضح رجحان موجود نہیں",trendClass="yellow";
+ if(pressureUp&&emaUp&&candleUp){trend="BULLISH ↑";detail="خریدار اور EMA اوپر کی سمت ہیں";trendClass="green";}
+ else if(pressureDown&&emaDown&&candleDown){trend="BEARISH ↓";detail="فروخت کا دباؤ اور EMA نیچے کی سمت ہیں";trendClass="red";}
+ else if((pressureUp&&emaDown)||(pressureDown&&emaUp)){trend="MIXED / CONFLICT";detail="خریداروں اور ٹیکنیکل اشاروں میں اختلاف";trendClass="yellow";}
+ else if(pressureUp||emaUp){trend="POSSIBLE UP ↑";detail="کچھ مثبت اشارے موجود ہیں";trendClass="green";}
+ else if(pressureDown||emaDown){trend="POSSIBLE DOWN ↓";detail="کچھ منفی اشارے موجود ہیں";trendClass="red";}
 
  el("trend").textContent=trend;
  el("trend").className=trendClass;
-
  el("trendDetail").textContent=detail;
  el("ema9").textContent=fmt(fast);
  el("ema21").textContent=fmt(slow);
+ el("volume").textContent=volumeRatio.toFixed(2)+"x "+(volumeStrong?"STRONG":"NORMAL");
 
- el("volume").textContent=
-  volumeRatio.toFixed(2)+"x "+(volumeStrong?"STRONG":"NORMAL");
-
- /* ENTRY / STOP / TARGET */
  const risk=Math.max(atr*1.5,price*0.005);
-
  const entry=price;
  const stop=Math.max(0,entry-risk);
  const target=entry+risk*1.5;
-
  el("entry").textContent=fmt(entry)+" USDT";
  el("stop").textContent=fmt(stop)+" USDT";
  el("target").textContent=fmt(target)+" USDT";
 
- let signal="WAIT - NO TRADE";
- let cls="wait";
-
- if(trend==="BULLISH ↑"&&volumeStrong){
-  signal="BUY SETUP - CONFIRM PRICE";
-  cls="buy";
- }else if(trend==="BEARISH ↓"&&volumeStrong){
-  signal="AVOID BUY / BE CAREFUL";
-  cls="sell";
- }else if(trend==="MIXED / CONFLICT"){
-  signal="MARKET CONFLICT - WAIT";
-  cls="conflict";
- }
-
+ let signal="WAIT - NO TRADE",cls="wait";
+ if(trend==="BULLISH ↑"&&volumeStrong){signal="BUY SETUP - CONFIRM PRICE";cls="buy";}
+ else if(trend==="BEARISH ↓"&&volumeStrong){signal="AVOID BUY / BE CAREFUL";cls="sell";}
+ else if(trend==="MIXED / CONFLICT"){signal="MARKET CONFLICT - WAIT";cls="conflict";}
  el("signal").textContent=signal;
  el("signal").className="signal "+cls;
 
  el("calcCoin").textContent=selected.baseAsset+"/USDT";
-
- currentData={
-  price:price,
-  entry:entry,
-  stop:stop,
-  target:target
- };
-
+ currentData={price:price,entry:entry,stop:stop,target:target};
  calculateAsset();
-
- el("status").textContent=
-  "LIVE UPDATED | "+new Date().toLocaleTimeString();
+ el("status").textContent="LIVE UPDATED | "+new Date().toLocaleTimeString();
 }
 
-/* MAIN REFRESH */
 async function loadAll(){
  if(busy)return;
-
  busy=true;
  el("status").textContent="Updating Binance data...";
-
  try{
   if(!allSymbols.length)await loadPairs();
-
   updateSelectedPairName();
   await updateSelectedCoin();
-
  }catch(e){
   console.error(e);
-
-  el("status").textContent=
-   "DATA ERROR | Internet / Binance API check کریں";
-
+  el("status").textContent="DATA ERROR | Internet / Binance API check کریں";
   el("signal").textContent="DATA UNAVAILABLE";
   el("signal").className="signal conflict";
-
   el("candleDecision").textContent="CANDLE DATA UNAVAILABLE";
   el("candleDecision").className="signal conflict";
-
- }finally{
-  busy=false;
- }
+ }finally{busy=false;}
 }
 
-/* INVESTMENT AMOUNTS */
 for(let i=1;i<=100;i++){
  const o=document.createElement("option");
-
  o.value=i;
  o.textContent=i+" USDT";
-
  if(i===10)o.selected=true;
-
  el("amount").appendChild(o);
 }
 
-/* EVENTS */
 el("coinSelect").addEventListener("change",()=>{
  updateSelectedPairName();
  loadAll();
@@ -1355,10 +865,7 @@ el("amount").addEventListener("change",calculateAsset);
 el("buyfee").addEventListener("input",calculateAsset);
 el("sellfee").addEventListener("input",calculateAsset);
 
-/* LIVE CLOCK UPDATES EVERY SECOND */
 setInterval(updateLiveClock,1000);
-
-/* START */
 updateSelectedPairName();
 loadAll();
 setInterval(loadAll,REFRESH);
