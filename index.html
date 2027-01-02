@@ -361,5 +361,495 @@ async function start(){
  setInterval(update,60000);  
 }  
 start();  
-</script>  </body>  
+</script> <!-- TOKENIZED STOCK MARKET MODULE: appended without changing the original crypto app -->
+<style>
+#jdmStockModule{direction:rtl;margin-top:16px}
+#jdmStockModule .jdm-card{background:#101e30;border:1px solid #31506a;border-radius:14px;padding:13px;margin:12px 0}
+#jdmStockModule h2{color:#ffd166;font-size:18px;margin:4px 0 12px}
+#jdmStockModule h3{color:#39e6b0;font-size:14px;margin:4px 0 10px}
+#jdmStockModule .jdm-note{font-size:11px;color:#a8bdcf;line-height:1.8}
+#jdmStockModule select,#jdmStockModule input{width:100%;padding:11px;background:#17324b;color:#fff;border:1px solid #39e6b0;border-radius:8px;margin:6px 0;font-size:14px}
+#jdmStockModule .jdm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#jdmStockModule .jdm-box{background:#172b40;border-radius:9px;padding:10px;text-align:center;min-width:0}
+#jdmStockModule .jdm-box small{display:block;color:#a8bdcf;font-size:11px;margin-bottom:6px}
+#jdmStockModule .jdm-box strong{font-size:14px;overflow-wrap:anywhere}
+#jdmStockModule .jdm-green{color:#35e6a0}
+#jdmStockModule .jdm-red{color:#ff737b}
+#jdmStockModule .jdm-yellow{color:#ffd166}
+#jdmStockModule .jdm-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#jdmStockModule button{background:#13c995;color:#041b16;border:0;border-radius:8px;padding:11px;font-weight:bold;cursor:pointer}
+#jdmStockModule .jdm-row button{flex:1}
+#jdmStockModule .jdm-toplist{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#jdmStockModule .jdm-topitem{background:#172b40;border:1px solid #29445d;border-radius:8px;padding:8px;font-size:11px;display:flex;justify-content:space-between;gap:5px}
+#jdmStockModule .jdm-chart{background:#091725;border-radius:9px;padding:7px;overflow:hidden}
+#jdmStockModule svg{width:100%;height:auto;display:block}
+#jdmStockModule .jdm-status{font-size:12px;color:#ffd166;padding:8px 2px;line-height:1.8}
+@media(max-width:360px){#jdmStockModule .jdm-grid{gap:5px}#jdmStockModule .jdm-box{padding:7px}}
+</style>
+
+<section id="jdmStockModule" class="card">
+ <h2>📊 MARKET SHARES — مارکیٹ شیئرز</h2>
+
+ <div class="jdm-card">
+  <h3>🇺🇸 TOKENIZED STOCKS — ٹوکنائزڈ شیئر مارکیٹ</h3>
+  <div class="jdm-note">
+   یہ الگ Tokenized Stocks (bStocks) سیکشن ہے۔ یہاں صرف وہ bStock ٹوکن دکھائے جائیں گے جن کے Binance Spot پر USDT جوڑے اور حقیقی مارکیٹ ڈیٹا دستیاب ہوں۔
+  </div>
+
+  <div class="jdm-grid" style="margin-top:9px">
+   <div class="jdm-box"><small>امریکی مارکیٹ اوپن — پاکستان وقت</small><strong id="jdmOpen">--</strong></div>
+   <div class="jdm-box"><small>امریکی مارکیٹ کلوز — پاکستان وقت</small><strong id="jdmClose">--</strong></div>
+   <div class="jdm-box"><small>آج مارکیٹ کی حالت</small><strong id="jdmMarketState">--</strong></div>
+   <div class="jdm-box"><small>پاکستان کا موجودہ وقت</small><strong id="jdmPakistanTime">--</strong></div>
+  </div>
+
+  <p class="jdm-note">
+   اہم: Binance کے bStocks ٹوکن 24/7 ٹریڈ ہو سکتے ہیں۔ نیچے دیا گیا وقت اصل امریکی اسٹاک مارکیٹ کا عام سیشن ہے، جو پیر تا جمعہ ہوتا ہے؛ ہفتہ، اتوار اور امریکی تعطیلات پر بند ہو سکتا ہے۔ ڈے لائٹ سیونگ کے باعث پاکستان میں وقت ایک گھنٹہ بدلتا ہے۔
+  </p>
+ </div>
+
+ <div class="jdm-card">
+  <h3>🏆 ٹاپ 10 اسٹاکس — 24 گھنٹے کے والیوم کے مطابق</h3>
+
+  <div id="jdmTop10" class="jdm-toplist">
+   <div class="jdm-note">مارکیٹ ڈیٹا لوڈ ہو رہا ہے...</div>
+  </div>
+
+  <h3 style="margin-top:14px">تمام دستیاب ٹوکنائزڈ اسٹاکس منتخب کریں</h3>
+
+  <select id="jdmStockSelect">
+   <option value="">مکمل فہرست لوڈ ہو رہی ہے...</option>
+  </select>
+
+  <div class="jdm-row">
+   <button type="button" id="jdmRefresh">اسٹاک ڈیٹا ریفریش کریں</button>
+  </div>
+
+  <div class="jdm-status" id="jdmStatus">
+   Binance سے ڈیٹا حاصل کیا جا رہا ہے...
+  </div>
+
+  <div class="jdm-grid">
+   <div class="jdm-box"><small>لائیو قیمت (USDT)</small><strong id="jdmPrice">--</strong></div>
+   <div class="jdm-box"><small>24 گھنٹے تبدیلی</small><strong id="jdmChange">--</strong></div>
+   <div class="jdm-box"><small>24 گھنٹے والیوم</small><strong id="jdmVolume">--</strong></div>
+   <div class="jdm-box"><small>منتخب اسٹاک</small><strong id="jdmTicker">--</strong></div>
+  </div>
+ </div>
+
+ <div class="jdm-card">
+  <h3>🏢 کمپنی کا تعارف اور کاروباری صلاحیت</h3>
+  <div class="jdm-box">
+   <strong id="jdmCompany">--</strong>
+   <div class="jdm-note" id="jdmSector">--</div>
+  </div>
+  <p class="jdm-note" id="jdmBusiness">--</p>
+  <p class="jdm-note" id="jdmCapability">--</p>
+ </div>  <div class="jdm-card">
+  <h3>📈 منتخب مدت کا ہائی، لو اور چارٹ</h3>
+  <label>مدت منتخب کریں</label>
+  <select id="jdmPeriod">
+   <option value="30d">ایک مہینہ (30 دن)</option>
+   <option value="15d">15 دن</option>
+   <option value="7d">7 دن</option>
+   <option value="3d">3 دن</option>
+   <option value="1d">1 دن</option>
+   <option value="4h">4 گھنٹے</option>
+  </select>
+
+  <div class="jdm-grid">
+   <div class="jdm-box"><small>منتخب مدت کا ہائی</small><strong class="jdm-green" id="jdmHigh">--</strong></div>
+   <div class="jdm-box"><small>منتخب مدت کا لو</small><strong class="jdm-red" id="jdmLow">--</strong></div>
+   <div class="jdm-box"><small>مدت کے آغاز کی قیمت</small><strong id="jdmStart">--</strong></div>
+   <div class="jdm-box"><small>موجودہ قیمت</small><strong id="jdmNow">--</strong></div>
+   <div class="jdm-box"><small>مدت کی تبدیلی</small><strong id="jdmPeriodChange">--</strong></div>
+   <div class="jdm-box"><small>ڈیٹا کینڈلز</small><strong id="jdmBars">--</strong></div>
+  </div>
+
+  <div class="jdm-chart" style="margin-top:10px">
+   <svg id="jdmChart" viewBox="0 0 440 230" role="img" aria-label="Tokenized stock candlestick chart"></svg>
+  </div>
+
+  <p class="jdm-note">
+   ہائی اور لو منتخب مدت کی دستیاب Binance کینڈلز سے نکالے جاتے ہیں۔
+   4 گھنٹے کے انتخاب میں چار مکمل 1H کینڈلز سے گزشتہ 4 گھنٹوں کا ہائی، لو اور چارٹ بنایا جائے گا۔
+  </p>
+ </div>
+
+ <div class="jdm-card">
+  <h3>🕯️ خودکار کینڈل تجزیہ — 4H، 1H اور 15M</h3>
+
+  <div class="jdm-grid">
+   <div class="jdm-box"><small>4 گھنٹے کا رجحان</small><strong id="jdmTrend4">--</strong></div>
+   <div class="jdm-box"><small>1 گھنٹے کا رجحان</small><strong id="jdmTrend1">--</strong></div>
+   <div class="jdm-box"><small>15 منٹ کا رجحان</small><strong id="jdmTrend15">--</strong></div>
+   <div class="jdm-box"><small>آخری مکمل 4H کینڈل</small><strong id="jdmLast4">--</strong></div>
+  </div>
+
+  <div class="jdm-box" style="margin-top:8px">
+   <small>کینڈل پیٹرن / EMA 9 اور EMA 21</small>
+   <strong id="jdmPattern">--</strong>
+   <div class="jdm-note" id="jdmEma">--</div>
+  </div>
+
+  <div class="jdm-grid" style="margin-top:8px">
+   <div class="jdm-box"><small>ENTRY POINT</small><strong id="jdmEntry">--</strong></div>
+   <div class="jdm-box"><small>STOP LOSS</small><strong id="jdmSL">--</strong></div>
+   <div class="jdm-box"><small>TAKE PROFIT</small><strong id="jdmTP">--</strong></div>
+   <div class="jdm-box"><small>رسک / ریوارڈ</small><strong>1 : 1.5</strong></div>
+  </div>
+
+  <div class="jdm-grid" style="margin-top:8px">
+   <div class="jdm-box">
+    <small>شارٹ ٹرم فیصلہ</small>
+    <strong id="jdmShort">WAIT</strong>
+    <div class="jdm-note" id="jdmShortWhy">ڈیٹا کا انتظار</div>
+   </div>
+   <div class="jdm-box">
+    <small>لانگ ٹرم فیصلہ</small>
+    <strong id="jdmLong">WAIT</strong>
+    <div class="jdm-note" id="jdmLongWhy">ڈیٹا کا انتظار</div>
+   </div>
+  </div>
+
+  <p class="jdm-note">
+   یہ صرف تکنیکی تجزیہ ہے۔ BUY، WAIT یا SELL کی کوئی بھی رائے منافع کی ضمانت نہیں اور خودکار آرڈر نہیں لگاتی۔
+  </p>
+ </div>
+</section><script>
+(()=>{
+ const root=document.getElementById('jdmStockModule');
+ if(!root)return;
+
+ const $=id=>document.getElementById('jdm'+id);
+ const hosts=[
+ 'https://api.binance.com',
+ 'https://api1.binance.com',
+ 'https://data-api.binance.vision'
+ ];
+
+ const S={pairs:[],symbol:'',price:0,busy:false};
+
+ const INFO={
+ NVDAB:['NVIDIA','سیمی کنڈکٹر / مصنوعی ذہانت','AI چپس، گرافکس پروسیسرز اور ڈیٹا سینٹر کمپیوٹنگ','GPU اور AI کمپیوٹنگ پلیٹ فارم'],
+ TSLAB:['Tesla','الیکٹرک گاڑیاں / توانائی','الیکٹرک گاڑیاں، بیٹری اسٹوریج اور توانائی کے نظام','EV، بیٹری اور خودکار ڈرائیونگ ٹیکنالوجی'],
+ AAPLB:['Apple','کنزیومر ٹیکنالوجی','iPhone، Mac، iPad اور ڈیجیٹل سروسز','ہارڈویئر، سافٹ ویئر اور سروسز کا ایکوسسٹم'],
+ AMDB:['AMD','سیمی کنڈکٹر','CPU، GPU اور ڈیٹا سینٹر ایکسیلیریٹرز','کمپیوٹنگ اور AI چپس'],
+ AVGOB:['Broadcom','سیمی کنڈکٹر / سافٹ ویئر','نیٹ ورکنگ چپس اور انفراسٹرکچر سافٹ ویئر','نیٹ ورکنگ اور کسٹم چپس'],
+ AMZNB:['Amazon','ای کامرس / کلاؤڈ','آن لائن ریٹیل، AWS کلاؤڈ اور ڈیجیٹل سروسز','کلاؤڈ کمپیوٹنگ اور عالمی لاجسٹکس'],
+ GOOGLB:['Alphabet (Google)','انٹرنیٹ / AI','سرچ، اشتہارات، YouTube، کلاؤڈ اور AI','ڈیٹا، سرچ اور AI پلیٹ فارمز'],
+ MSFTB:['Microsoft','سافٹ ویئر / کلاؤڈ','Windows، Office، Azure اور AI سروسز','انٹرپرائز سافٹ ویئر اور کلاؤڈ'],
+ NFLXB:['Netflix','میڈیا / اسٹریمنگ','فلمیں، سیریز اور اسٹریمنگ سروسز','عالمی سبسکرپشن اسٹریمنگ'],
+ COINB:['Coinbase','ڈیجیٹل اثاثہ ایکسچینج','کرپٹو ٹریڈنگ پلیٹ فارم اور ڈیجیٹل اثاثہ خدمات','کرپٹو مارکیٹ انفراسٹرکچر'],
+ INTCB:['Intel','سیمی کنڈکٹر','پروسیسرز اور سیمی کنڈکٹر مینوفیکچرنگ','CPU اور چپ مینوفیکچرنگ'],
+ MSTRB:['Strategy','سافٹ ویئر / ڈیجیٹل اثاثے','انٹرپرائز اینالیٹکس اور بٹ کوائن ٹریژری حکمت عملی','کارپوریٹ سافٹ ویئر اور BTC ایکسپوژر'],
+ TENCENTB:['Tencent','ٹیکنالوجی / انٹرنیٹ','ڈیجیٹل سروسز، گیمنگ اور سوشل پلیٹ فارمز','گیمنگ اور ڈیجیٹل ایکوسسٹم']
+ };
+
+ const f=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:6});
+
+ async function api(path){
+  let err;
+  for(const h of hosts){
+   try{
+    const ctl=new AbortController();
+    const timer=setTimeout(()=>ctl.abort(),12000);
+    try{
+     const r=await fetch(h+path,{cache:'no-store',signal:ctl.signal});
+     if(!r.ok)throw Error(h.replace('https://','')+' HTTP '+r.status);
+     return await r.json();
+    }finally{clearTimeout(timer)}
+   }catch(e){err=e}
+  }
+  throw Error('Binance API سے رابطہ نہیں ہو سکا: '+(err&&err.message?err.message:'Network/CORS error'));
+ }
+
+ function closed(a){return a.filter(k=>+k[6]<Date.now())}
+
+ function ema(a,p){
+  if(a.length<p)return 0;
+  let v=a[0],k=2/(p+1);
+  for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);
+  return v;
+ }
+
+ function atr(a){
+  if(a.length<15)return 0;
+  let z=[];
+  for(let i=1;i<a.length;i++){
+   z.push(Math.max(
+    +a[i][2]- +a[i][3],
+    Math.abs(+a[i][2]- +a[i-1][4]),
+    Math.abs(+a[i][3]- +a[i-1][4])
+   ));
+  }
+  z=z.slice(-14);
+  return z.reduce((x,y)=>x+y,0)/z.length;
+ }
+
+ function trend(raw){
+  const a=closed(raw);
+  if(a.length<25)return {d:0,t:'ڈیٹا کم ہے'};
+  const c=a.map(k=>+k[4]);
+  const e9=ema(c.slice(-60),9);
+  const e21=ema(c.slice(-80),21);
+  return e9>e21&&c.at(-1)>e9
+   ?{d:1,t:'تیزی ▲'}
+   :e9<e21&&c.at(-1)<e9
+   ?{d:-1,t:'مندی ▼'}
+   :{d:0,t:'غیر واضح ↔'};
+ }
+
+ function pattern(a){
+  if(a.length<2)return 'ڈیٹا کم ہے';
+  const x=a.at(-1);
+  const o=+x[1],h=+x[2],l=+x[3],c=+x[4];
+  const body=Math.abs(c-o),range=h-l||1;
+  const up=h-Math.max(o,c);
+  const low=Math.min(o,c)-l;
+  if(body/range<.1)return 'DOJI — غیر یقینی';
+  if(low>body*2&&up<body)return 'Hammer — ممکنہ تیزی';
+  if(up>body*2&&low<body)return 'Shooting Star — ممکنہ مندی';
+  return c>=o?'Bullish Candle':'Bearish Candle';
+ }
+
+ function stockKey(){return S.symbol.replace(/USDT$/,'')}
+
+ function renderCompany(){
+  const k=stockKey(),d=INFO[k];
+  $('Ticker').textContent=k+'/USDT';
+  $('Company').textContent=d?d[0]:k;
+  $('Sector').textContent=d?d[1]:'کمپنی کا شعبہ تصدیق طلب ہے';
+  $('Business').textContent=d?d[2]:'اس کمپنی کی مصدقہ کاروباری تفصیل اس وقت دستیاب نہیں۔';
+  $('Capability').textContent=d?'اہم صلاحیت: '+d[3]:'غیر مصدقہ کمپنی معلومات شامل نہیں کی گئیں۔';
+ }
+
+ function draw(raw){
+  const a=closed(raw).slice(-28),svg=$('Chart');
+  if(!a.length){svg.innerHTML='';return}
+  let lo=Math.min(...a.map(k=>+k[3]));
+  let hi=Math.max(...a.map(k=>+k[2]));
+  if(hi===lo){hi++;lo--}
+  const pad=(hi-lo)*.08;
+  lo-=pad;hi+=pad;
+  const X=i=>15+i*405/Math.max(1,a.length-1);
+  const Y=v=>202-(v-lo)/(hi-lo)*175;
+  let out='';
+  for(let i=0;i<5;i++){
+   let y=22+i*45;
+   out+=`<line x1="10" y1="${y}" x2="430" y2="${y}" stroke="#20364b"/>`;
+  }
+  a.forEach((k,i)=>{
+   const o=+k[1],h=+k[2],l=+k[3],c=+k[4];
+   const col=c>=o?'#13d995':'#ff5267',x=X(i);
+   out+=`<line x1="${x}" y1="${Y(h)}" x2="${x}" y2="${Y(l)}" stroke="${col}" stroke-width="1.5"/><rect x="${x-5}" y="${Math.min(Y(o),Y(c))}" width="10" height="${Math.max(2,Math.abs(Y(c)-Y(o)))}" fill="${col}" rx="1"/>`;
+  });
+  svg.innerHTML=out;
+ }
+
+ function marketClock(){
+  const now=new Date();
+  const weekday=now.toLocaleDateString('en-US',{
+   timeZone:'America/New_York',weekday:'short'
+  });
+  const tz=new Intl.DateTimeFormat('en-US',{
+   timeZone:'America/New_York',timeZoneName:'short'
+  }).format(now);
+  const dst=tz.includes('EDT');
+  const open=dst?'06:30 PM':'07:30 PM';
+  const close=dst?'01:00 AM':'02:00 AM';
+  const pk=now.toLocaleTimeString('en-PK',{
+   timeZone:'Asia/Karachi',
+   hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true
+  });
+  $('Open').textContent=open;
+  $('Close').textContent=close;
+  $('PakistanTime').textContent=pk;
+  const day=['Mon','Tue','Wed','Thu','Fri'].includes(weekday);
+  $('MarketState').textContent=day
+   ?'امریکی سیشن کا کاروباری دن (bStocks: 24/7)'
+   :'امریکی سیشن بند — ویک اینڈ (bStocks: 24/7)';
+  $('MarketState').className=day?'jdm-green':'jdm-red';
+ }
+
+ async function loadPairs(){
+  $('Status').textContent='Binance پر دستیاب ٹوکنائزڈ اسٹاکس تلاش ہو رہے ہیں...';
+  const info=await api('/api/v3/exchangeInfo');
+  const ticks=await api('/api/v3/ticker/24hr');
+  const tm=new Map(ticks.map(t=>[t.symbol,t]));
+
+  const valid=info.symbols.filter(x=>
+   x.status==='TRADING'&&
+   x.quoteAsset==='USDT'&&
+   x.isSpotTradingAllowed===true&&
+   /B$/.test(x.baseAsset)&&
+   x.symbol===x.baseAsset+'USDT'
+  ).map(x=>({
+   symbol:x.symbol,base:x.baseAsset,t:tm.get(x.symbol)
+  })).filter(x=>x.t&&Number.isFinite(+x.t.lastPrice))
+   .sort((a,b)=>+b.t.quoteVolume- +a.t.quoteVolume);
+
+  S.pairs=valid;
+
+  if(!valid.length){
+   throw Error('Binance کے پبلک Spot ڈیٹا میں اس وقت B-suffix والے قابلِ تصدیق USDT pairs نہیں ملے۔ ممکن ہے آپ کے علاقے/اکاؤنٹ میں bStocks دستیاب نہ ہوں؛ فرضی ڈیٹا نہیں دکھایا جائے گا۔');
+  }
+
+  $('StockSelect').innerHTML=valid.map(x=>
+   `<option value="${x.symbol}">${x.base} / USDT</option>`
+  ).join('');
+
+  $('Status').textContent=valid.length+' قابلِ تصدیق Binance Spot bStock USDT pairs ملے؛ Top 10 والیوم کے مطابق ہیں۔';
+
+  $('Top10').innerHTML=valid.slice(0,10).map((x,i)=>
+   `<div class="jdm-topitem"><span>${i+1}. ${x.base}</span><b class="${+x.t.priceChangePercent>=0?'jdm-green':'jdm-red'}">${(+x.t.priceChangePercent).toFixed(2)}%</b></div>`
+  ).join('');
+
+  if(!S.symbol||!valid.some(x=>x.symbol===S.symbol))
+   S.symbol=valid[0].symbol;
+
+  $('StockSelect').value=S.symbol;
+ }
+
+ async function loadPeriod(){
+  const val=$('Period').value;
+  const tf=val==='4h'?'1h':'1d';
+  const limit=val==='30d'?31:
+   val==='15d'?16:
+   val==='7d'?8:
+   val==='3d'?4:
+   val==='1d'?2:6;
+
+  const raw=await api(`/api/v3/klines?symbol=${S.symbol}&interval=${tf}&limit=${limit}`);
+  const a=closed(raw);
+  const pick=val==='4h'?a.slice(-4):a.slice(-Number(val.replace('d','')));
+
+  if(!pick.length)throw Error('منتخب مدت کا مکمل کینڈل ڈیٹا دستیاب نہیں');
+
+  const high=Math.max(...pick.map(k=>+k[2]));
+  const low=Math.min(...pick.map(k=>+k[3]));
+  const start=+pick[0][1];
+  const change=(S.price/start-1)*100;
+
+  $('High').textContent=f(high);
+  $('Low').textContent=f(low);
+  $('Start').textContent=f(start);
+  $('Now').textContent=f(S.price);
+  $('PeriodChange').textContent=change.toFixed(2)+'%';
+  $('PeriodChange').className=change>=0?'jdm-green':'jdm-red';
+  $('Bars').textContent=pick.length;
+  draw(pick);
+ }
+
+ async function analyze(){
+  const [r4,r1,r15]=await Promise.all(
+   ['4h','1h','15m'].map(tf=>
+    api(`/api/v3/klines?symbol=${S.symbol}&interval=${tf}&limit=100`)
+   )
+  );
+
+  const a4=closed(r4);
+  const t4=trend(r4),t1=trend(r1),t15=trend(r15);
+
+  [['Trend4',t4],['Trend1',t1],['Trend15',t15]].forEach(([id,t])=>{
+   $(id).textContent=t.t;
+   $(id).className=t.d>0?'jdm-green':t.d<0?'jdm-red':'jdm-yellow';
+  });
+
+  const last=a4.at(-1);
+  const e9=ema(a4.map(k=>+k[4]).slice(-60),9);
+  const e21=ema(a4.map(k=>+k[4]).slice(-80),21);
+  const v=atr(a4)||S.price*.01;
+  const entry=S.price;
+  const sl=Math.max(0,entry-v*1.5);
+  const tp=entry+v*2.25;
+
+  $('Last4').textContent=last?
+   new Date(+last[6]).toLocaleString('ur-PK',{timeZone:'Asia/Karachi'}):'--';
+  $('Pattern').textContent=pattern(a4);
+  $('Ema').textContent=`EMA 9: ${f(e9)} | EMA 21: ${f(e21)}`;
+  $('Entry').textContent=f(entry);
+  $('SL').textContent=f(sl);
+  $('TP').textContent=f(tp);
+
+  const short=t4.d===1&&t1.d===1&&t15.d>=0?'BUY':
+   t4.d===-1&&t1.d===-1&&t15.d<=0?'SELL':'WAIT';
+
+  const long=t4.d===1&&t1.d===1&&t15.d===1?'BUY / HOLD':
+   t4.d===-1&&t1.d===-1?'AVOID / REDUCE':'WAIT';
+
+  $('Short').textContent=short;
+  $('Short').className=short==='BUY'?'jdm-green':
+   short==='SELL'?'jdm-red':'jdm-yellow';
+
+  $('ShortWhy').textContent=short==='BUY'
+   ?'4H اور 1H مثبت، 15M بھی تصدیق کر رہا ہے۔'
+   :short==='SELL'
+   ?'رجحان منفی ہے؛ Spot میں یہ شارٹ آرڈر نہیں۔'
+   :'ٹائم فریم ایک دوسرے کی تصدیق نہیں کر رہے۔';
+
+  $('Long').textContent=long;
+  $('Long').className=long.startsWith('BUY')?'jdm-green':
+   long.startsWith('AVOID')?'jdm-red':'jdm-yellow';
+
+  $('LongWhy').textContent=long==='BUY / HOLD'
+   ?'متعدد مختصر ٹائم فریم مثبت ہیں؛ بنیادی تحقیق بھی کریں۔'
+   :long.startsWith('AVOID')
+   ?'رجحان کمزور ہے، نئی خرید میں احتیاط کریں۔'
+   :'لانگ ٹرم سمت واضح نہیں۔';
+ }
+
+ async function update(){
+  if(S.busy)return;
+  S.busy=true;
+  try{
+   if(!S.pairs.length)await loadPairs();
+   $('StockSelect').value=S.symbol;
+   const p=S.pairs.find(x=>x.symbol===S.symbol);
+   if(!p)throw Error('منتخب اسٹاک دستیاب نہیں');
+
+   const t=await api('/api/v3/ticker/24hr?symbol='+S.symbol);
+   S.price=+t.lastPrice;
+   $('Price').textContent=f(S.price);
+
+   const ch=+t.priceChangePercent;
+   $('Change').textContent=ch.toFixed(2)+'%';
+   $('Change').className=ch>=0?'jdm-green':'jdm-red';
+
+   $('Volume').textContent=
+    Number(t.quoteVolume).toLocaleString('en-US',{maximumFractionDigits:0})+' USDT';
+
+   renderCompany();
+   await Promise.all([loadPeriod(),analyze()]);
+
+   $('Status').textContent='ڈیٹا اپڈیٹ ہوگیا — '+
+    new Date().toLocaleTimeString('ur-PK',{timeZone:'Asia/Karachi'});
+
+  }catch(e){
+   $('Status').textContent='ڈیٹا دستیاب نہیں: '+e.message;
+  }finally{
+   S.busy=false;
+  }
+ }
+
+ $('StockSelect').addEventListener('change',e=>{
+  S.symbol=e.target.value;
+  update();
+ });
+
+ $('Period').addEventListener('change',()=>{
+  loadPeriod().catch(e=>$('Status').textContent=e.message);
+ });
+
+ $('Refresh').addEventListener('click',update);
+
+ marketClock();
+ setInterval(marketClock,1000);
+ update();
+ setInterval(update,60000);
+
+})();
+</script>
+
+</body>
 </html>
